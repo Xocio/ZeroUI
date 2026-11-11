@@ -1,99 +1,101 @@
-# 架构说明
+# Architecture
 
-## 模块
+English | [简体中文](ARCHITECTURE.zh-CN.md)
+
+## Modules
 
 ```text
 :app  ──▶  :kit  ──▶  Miuix / Material 3 / Compose
 ```
 
-通用组件放在 `:kit`，功能专属组件放在 `:app` 对应的 `feature` 包。
+Shared components go in `:kit`. Components that belong to one feature go in that feature's package in `:app`.
 
-## `:kit` 目录
+## `:kit` packages
 
-| 包 | 内容 |
+| Package | Contents |
 | --- | --- |
-| `theme` | `ZeroTheme`、`ThemeSettings`、语义颜色和字体 |
-| `components` | 文本、按钮、卡片、列表行、输入、窗口、页面、图标和拖动排序 |
-| `navigation` | `ZeroNavHost`、`page`、`pushUnique`、`DeferUntilSettled` |
-| `motion` | 转场与动效减弱 |
-| `glass` | 模糊、液态玻璃控件和页面背景 |
-| `effect` | 流动背景和涟漪着色器 |
+| `theme` | `ZeroTheme`, `ThemeSettings`, semantic colors and typography |
+| `components` | Text, buttons, cards, list rows, inputs, windows, pages, icons and drag reordering |
+| `navigation` | `ZeroNavHost`, `page`, `pushUnique`, `DeferUntilSettled` |
+| `motion` | Transitions and reduced motion |
+| `glass` | Blur, Liquid Glass controls and page backgrounds |
+| `effect` | Flowing background and ripple shaders |
 
-## `:app` 目录
+## `:app` packages
 
-| 包 | 内容 |
+| Package | Contents |
 | --- | --- |
-| `core` | `AppContainer` 与 `appViewModel` |
-| `data` | 设置模型与存储、分享码、背景图、更新检查、语言和日志 |
+| `core` | `AppContainer` and `appViewModel` |
+| `data` | Settings model and storage, share codes, background image, update check, language and logs |
 | `navigation` | `AppRoute` |
-| `feature/welcome` | 起始页 |
-| `feature/main` | 主框架和底栏 |
-| `feature/home` | 主页和缩略预览 |
-| `feature/gallery` | 组件示例 |
-| `feature/tools` | 功能设置示例 |
-| `feature/settings` | 应用设置、主题设置、底栏设置、背景设置和关于页 |
-| `feature/update` | 更新弹窗 |
+| `feature/welcome` | Welcome flow |
+| `feature/main` | Main frame and bottom bar |
+| `feature/home` | Home page and its thumbnail preview |
+| `feature/gallery` | Component gallery |
+| `feature/tools` | Sample feature settings |
+| `feature/settings` | App settings, theme settings, bottom bar settings, background settings and the about page |
+| `feature/update` | Update dialog |
 
-## 主题
+## Theme
 
-`ZeroTheme` 接收一个 `ThemeSettings`，并下发颜色、字体、缩放、动效和外观选项。
+`ZeroTheme` takes one `ThemeSettings` and hands down colors, typography, scale, motion and appearance options.
 
-<img src="images/theme-settings.png" width="240" alt="主题设置页，可调整深浅色、配色和界面风格">
+<img src="images/theme-settings.png" width="240" alt="Theme settings page with light and dark mode, colors and UI style">
 
-## 组件
+## Components
 
-组件在 `:kit` 内部按当前风格分发：
+Components dispatch on the active style inside `:kit`:
 
-- `Card`：卡片，内边距由调用方指定。
-- `ListCard` / `ListSection`：设置行分组。
-- `CardSlice`：懒加载列表中的分组行。
-- `ButtonVariant.Primary` / `Secondary`：按钮层级。
-- `ZeroPage` / `ZeroPageFrame`：带折叠顶栏和模糊效果的标准页面。
+- `Card`: a card. The caller sets the inner padding.
+- `ListCard` / `ListSection`: groups of settings rows.
+- `CardSlice`: a grouped row for lazy lists.
+- `ButtonVariant.Primary` / `Secondary`: button emphasis.
+- `ZeroPage` / `ZeroPageFrame`: the standard page with a collapsing top bar and blur.
 
-## 页面与状态
+## Pages and state
 
-- 需要加载数据的页面使用 `ViewModel` 和不可变 `UiState`，示例见 `HomeViewModel`。
-- 依赖在 `AppContainer` 中创建，页面通过 `appViewModel { ... }` 获取 ViewModel。
-- 输入内容、弹窗显隐等界面状态使用 `rememberSaveable`。
-- 需要确认的流程可以使用 `ConfirmDialogState.confirm()`。
+- Pages that load data use a `ViewModel` and an immutable `UiState`. See `HomeViewModel`.
+- Dependencies are created in `AppContainer`. Pages get their ViewModel through `appViewModel { ... }`.
+- UI state such as typed text or dialog visibility uses `rememberSaveable`.
+- Flows that need confirmation can use `ConfirmDialogState.confirm()`.
 
-## 导航
+## Navigation
 
-路由定义在 `AppRoute`，需要标注 `@Serializable`：
+Routes are declared in `AppRoute` and need `@Serializable`:
 
 ```kotlin
 @Serializable
 data class Components(val section: GallerySection) : AppRoute
 ```
 
-在 `AppRoot.kt` 的 `AppNavGraph` 注册页面，使用 `controller.pushUnique(route)` 跳转。
+Register the page in `AppNavGraph` in `AppRoot.kt` and navigate with `controller.pushUnique(route)`.
 
-重内容可用 `DeferUntilSettled` 包裹，在进入转场结束后组合。
+Heavy content can be wrapped in `DeferUntilSettled`, which composes it after the enter transition ends.
 
-## 设置
+## Settings
 
-`SettingsRepository` 保存 `AppSettings`，设置页通过 `LocalAppController` 读写。新增设置项的步骤：
+`SettingsRepository` stores `AppSettings`. Settings pages read and write through `LocalAppController`. To add a setting:
 
-1. 在 `AppSettings` 或 `AppearanceExtras` 增加字段。
-2. 需要作用于主题时，在 `toThemeSettings` 中传给 `ThemeSettings`。
-3. 在设置页添加对应的行。
+1. Add a field to `AppSettings` or `AppearanceExtras`.
+2. If it affects the theme, pass it to `ThemeSettings` in `toThemeSettings`.
+3. Add the row to a settings page.
 
-## 起始页
+## Welcome flow
 
-- `WelcomeViewModel` 负责检测流程和完成状态。
-- `SetupChecks` 定义应用自己的检测项。
-- `WelcomeScreen` 负责翻页、权限请求和页面组合。
-- `WelcomeFx` 负责主视觉和页面动效。
+- `WelcomeViewModel` runs the checks and tracks completion.
+- `SetupChecks` defines the app's own check items.
+- `WelcomeScreen` handles paging, permission requests and page composition.
+- `WelcomeFx` holds the hero visual and the page motion.
 
-`SetupItemId.required` 决定某一项是否阻止进入下一步。
+`SetupItemId.required` decides whether an item blocks the next step.
 
-## 测试
+## Tests
 
-| 测试 | 覆盖内容 |
+| Test | Covers |
 | --- | --- |
-| `SettingsCodecTest` | 设置编解码、容错和恢复默认 |
-| `SettingsRepositoryTest` | 状态发布与持久化 |
-| `AppRouteTest` | 路由序列化与去重 |
-| `WelcomeViewModelTest` | 检测流程与翻页范围 |
-| `StringResourcesTest` | 三种语言的 key 与占位符 |
-| `SlicePositionTest` | 分组行位置 |
+| `SettingsCodecTest` | Settings encoding and decoding, tolerance of bad input, reset to defaults |
+| `SettingsRepositoryTest` | State publishing and persistence |
+| `AppRouteTest` | Route serialization and de-duplication |
+| `WelcomeViewModelTest` | Check flow and reachable pages |
+| `StringResourcesTest` | Keys and placeholders across the three languages |
+| `SlicePositionTest` | Grouped row positions |

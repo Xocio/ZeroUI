@@ -1,61 +1,64 @@
+<img src="docs/images/cover.png" alt="ZeroUI: one page of code, two design languages">
+
 # ZeroUI
 
-ZeroUI 是一套 Jetpack Compose 应用模板：一份页面代码，可切换 Miuix 与 Material 3 两种界面风格。
+English | [简体中文](README.zh-CN.md)
 
-ZeroUI 的界面架构高度参考了 [KernelSU](https://github.com/tiann/KernelSU) 管理器。
+ZeroUI is a Jetpack Compose app template. Pages are written once and can switch between a Miuix look and a Material 3 look.
 
-## 截图
+## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/images/welcome.png" width="220" alt="起始页"><br>起始页</td>
-    <td align="center"><img src="docs/images/home-miuix.png" width="220" alt="Miuix 风格主页，Liquid Glass 底栏"><br>Miuix 风格，Liquid Glass 底栏</td>
-    <td align="center"><img src="docs/images/home-dark.png" width="220" alt="Miuix 风格深色主页"><br>深色</td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/images/home-material.png" width="220" alt="Material 3 风格主页"><br>Material 3 风格</td>
-    <td align="center"><img src="docs/images/theme-settings.png" width="220" alt="主题设置"><br>主题设置</td>
-    <td align="center"><img src="docs/images/glass-intensity.png" width="220" alt="玻璃强度调节"><br>玻璃强度</td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/welcome.png" width="31%" alt="Welcome page">
+  <img src="docs/images/home-miuix.png" width="31%" alt="Home page in the Miuix style with a Liquid Glass bottom bar">
+  <img src="docs/images/home-dark.png" width="31%" alt="Home page in the Miuix style, dark">
+</p>
+<p align="center"><sub>Welcome · Miuix with a Liquid Glass bar · Dark</sub></p>
 
-## 内容
+<p align="center">
+  <img src="docs/images/home-material.png" width="31%" alt="Home page in the Material 3 style">
+  <img src="docs/images/theme-settings.png" width="31%" alt="Theme settings">
+  <img src="docs/images/glass-intensity.png" width="31%" alt="Glass intensity page">
+</p>
+<p align="center"><sub>Material 3 · Theme settings · Glass intensity</sub></p>
 
-- `:kit`：可复用的设计系统，包含主题、组件、导航、动效和液态玻璃。
-- `:app`：模板应用，包含起始页、主页、组件示例、功能设置、应用设置、主题设置和关于页。
-- `:baselineprofile`：生成 Baseline Profile 并测量冷启动与帧时间。
+## What is inside
 
-## 功能
+- `:kit`: the reusable design system. Theme, components, navigation, motion and Liquid Glass.
+- `:app`: the template app. Welcome flow, home, component gallery, feature settings, app settings, theme settings and an about page.
+- `:baselineprofile`: generates the Baseline Profile and measures cold start and frame timing.
 
-- 主页：状态卡片、可拖动排序的卡片、下拉刷新，右上角进入应用设置。
-- 主题：深浅色切换、动态配色、自定义主题色、纯黑模式。
-- 界面：图标风格、界面缩放、列表密度、平滑圆角、顶栏样式、弹窗位置、页面背景图。
-- 导航：贴底、悬浮、Liquid Glass 底栏，宽屏侧边栏，底栏顺序与显隐。
-- 动效与手势：减弱动效、页面切换动画、预测性返回、触感反馈、屏幕刷新率。
-- 外观管理：分享码、套用分享码、恢复默认。
-- 其他：多语言、崩溃日志、GitHub Releases 更新检查、隐藏桌面图标、开源许可列表。
-- 转屏和进程重建后恢复页面。
-- 语言：英语、简体中文和俄语。
+## Features
 
-## 性能
+- Home: status card, drag-to-reorder cards, pull to refresh, app settings from the top right.
+- Theme: light and dark, dynamic color, custom seed color, pure black.
+- Interface: icon style, UI scale, list density, smooth corners, top bar style, dialog position, page background image.
+- Navigation: docked, floating or Liquid Glass bottom bar, side rail on wide screens, tab order and visibility.
+- Motion and gestures: reduced motion, page transitions, predictive back, haptics, refresh rate.
+- Appearance sharing: export a share code, apply one, reset to defaults.
+- Other: languages, crash logs, update check against GitHub Releases, hiding the launcher icon, open source license list.
+- Pages are restored after rotation and process death.
+- Languages: English, Simplified Chinese and Russian.
 
-同一个 120 行设置页，分别用原生库和 ZeroUI 实现，release 构建，在 Pixel 9 Pro 模拟器（Android 15）上测量。ZeroUI 一份页面代码同时支持两种风格，运行开销与直接使用原生库持平。
+## Performance
+
+The same 120-line settings page, written once against the plain libraries and once with ZeroUI, release builds, measured on a Pixel 9 Pro emulator (Android 15). ZeroUI serves both styles from one page and costs about the same at runtime as using a library directly.
 
 <img src="docs/images/perf-libraries.png" width="720" alt="ZeroUI against plain Material 3 and plain Miuix">
 
-模板应用与另一款同类 UI 模板（图中记为 Other）发布包的对比，均为 Miuix 风格主页：
+The template app against the release build of another UI template of the same kind (labelled Other), both on a Miuix-style home page:
 
 <img src="docs/images/perf-templates.png" width="720" alt="ZeroUI template against another UI template">
 
-同时打包两种风格时，release APK 比只使用单一原生库的同一页面大约 0.2 MB；用 `-Pzeroui.style` 固定单一风格可以减小体积。模拟器数据只用于相对比较。
+Shipping both styles makes the release APK about 0.2 MB larger than the same page on a single library. Fixing one style with `-Pzeroui.style` brings that back down. Emulator numbers are only good for relative comparison.
 
-## 环境
+## Requirements
 
 - JDK 21
 - Android SDK 37
-- Android 7.0（API 24）及以上；部分视觉效果需要 Android 13
+- Android 7.0 (API 24) and above. Some visual effects need Android 13.
 
-## 常用命令
+## Common commands
 
 ```bash
 ./gradlew :app:assembleDebug
@@ -63,66 +66,66 @@ ZeroUI 的界面架构高度参考了 [KernelSU](https://github.com/tiann/Kernel
 bash tools/ci.sh
 ```
 
-`tools/ci.sh` 依次运行全部门禁，CI 使用同一个脚本：
+`tools/ci.sh` runs every gate in order. CI runs the same script.
 
-| 步骤 | 内容 |
+| Step | What runs |
 | --- | --- |
-| 单元测试与 lint | `testDebugUnitTest`、`lintDebug`、`assembleDebug` |
-| 令牌越界 | `node tools/check/tokens.cjs check` |
-| 公开 API | `node tools/api/api.cjs check` |
-| 包体上限 | `node tools/size/check.cjs`，上限在 `tools/size/limits.json` |
+| Unit tests and lint | `testDebugUnitTest`, `lintDebug`, `assembleDebug` |
+| Token check | `node tools/check/tokens.cjs check` |
+| Public API | `node tools/api/api.cjs check` |
+| Size limit | `node tools/size/check.cjs`, limits in `tools/size/limits.json` |
 
-公开 API 或令牌基线有意变更时，分别运行 `node tools/api/api.cjs dump` 和 `node tools/check/tokens.cjs update`。
+When the public API or the token baseline changes on purpose, run `node tools/api/api.cjs dump` or `node tools/check/tokens.cjs update`.
 
-## 固定界面风格
+## Fixing one style
 
 ```bash
 ./gradlew assembleRelease -Pzeroui.style=miuix
 ./gradlew assembleRelease -Pzeroui.style=material
 ```
 
-不传参数时两种风格都保留，可在主题设置中切换。
+Without the property both styles are kept and can be switched in theme settings.
 
-## 测量
+## Measuring
 
-`tools/size/dex-methods.cjs` 统计 APK 的方法引用数。
+`tools/size/dex-methods.cjs` counts the method references of an APK.
 
 ## Baseline Profile
 
-配置文件位于 `app/src/release/generated/baselineProfiles/baseline-prof.txt`，随 release 构建打包。界面或依赖有较大变更后，连接一台 API 33 及以上的模拟器或已 root 的设备重新生成：
+The profile lives at `app/src/release/generated/baselineProfiles/baseline-prof.txt` and ships with release builds. After a larger change to the UI or the dependencies, connect an emulator on API 33 or above, or a rooted device, and regenerate it:
 
 ```bash
 ./gradlew :app:generateReleaseBaselineProfile
 ```
 
-对比有无配置文件的冷启动与帧时间（模拟器需追加 `-Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR`）：
+To compare cold start and frame timing with and without the profile (on an emulator, add `-Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR`):
 
 ```bash
 ./gradlew :baselineprofile:connectedBenchmarkReleaseAndroidTest
 ```
 
-## 基于模板创建应用
+## Starting an app from the template
 
-1. 修改 `settings.gradle.kts` 中的 `rootProject.name`。
-2. 修改 `app/build.gradle.kts` 中的 `namespace`、`applicationId` 和版本号，并同步重命名 `com.zeroui.template` 包。
-3. 替换 `app_name`、`ic_logo` 和 `ic_launcher_*`。
-4. 替换起始页协议文案，并实现自己的 `SetupChecks`。
-5. 修改 `AppSettingsScreen.kt` 中的 `AppRepository`。
-6. 在 `feature/tools` 添加功能设置，按 [架构说明](docs/ARCHITECTURE.md) 添加功能页。
+1. Change `rootProject.name` in `settings.gradle.kts`.
+2. Change `namespace`, `applicationId` and the version in `app/build.gradle.kts`, and rename the `com.zeroui.template` package to match.
+3. Replace `app_name`, `ic_logo` and `ic_launcher_*`.
+4. Replace the agreement text of the welcome flow and implement your own `SetupChecks`.
+5. Change `AppRepository` in `AppSettingsScreen.kt`.
+6. Add feature settings under `feature/tools`, and add feature pages as described in the [architecture notes](docs/ARCHITECTURE.md).
 
-## 采用 ZeroUI 的项目
+## Projects using ZeroUI
 
 - [CZero](https://github.com/Xocio/CZero)
 
-## 致谢
+## Credits
 
-- [KernelSU](https://github.com/tiann/KernelSU)：ZeroUI 的界面架构高度参考了其管理器的 Miuix 与 Material 双风格实现。
-- [Miuix](https://github.com/compose-miuix-ui/miuix)：Miuix 风格的 Compose 组件。
-- [Jetpack Compose](https://developer.android.com/compose) 与 [Material Design](https://m3.material.io/)。
+- [KernelSU](https://github.com/tiann/KernelSU): the UI architecture borrows heavily from its manager's dual Miuix and Material implementation.
+- [Miuix](https://github.com/compose-miuix-ui/miuix): the Compose components behind the Miuix style.
+- [Jetpack Compose](https://developer.android.com/compose) and [Material Design](https://m3.material.io/).
 
-## 文档
+## Documentation
 
-- [架构说明](docs/ARCHITECTURE.md)
-- [兼容矩阵](docs/compat-matrix.md)
-- [许可证](LICENSE)：Apache-2.0
-- [第三方声明](THIRD_PARTY_NOTICES.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Compatibility matrix](docs/compat-matrix.md)
+- [License](LICENSE): Apache-2.0
+- [Third-party notices](THIRD_PARTY_NOTICES.md)

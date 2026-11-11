@@ -1,53 +1,55 @@
-# 兼容矩阵
+# Compatibility matrix
 
-`minSdk` 为 24（Android 7.0）。下表列出随系统版本启用的功能，以及低于门槛时的表现。
+English | [简体中文](compat-matrix.zh-CN.md)
 
-## 系统版本门槛
+`minSdk` is 24 (Android 7.0). The table lists the features that depend on the system version and what happens below the threshold.
 
-| 功能 | 最低 API | 低于门槛时 |
+## System version thresholds
+
+| Feature | Minimum API | Below the threshold |
 | --- | --- | --- |
-| 渐进模糊顶栏（主题设置中的「顶栏模糊」，默认关闭）、磨砂卡片、模糊页面背景 | 33，且设备支持运行时着色器 | 顶栏使用不透明表面色，卡片使用半透明或实色，不进入模糊管线；「顶栏模糊」开关不显示 |
-| 流动背景（`BgEffectBackground`） | 33，且设备支持运行时着色器 | 只绘制内容，不绘制背景效果 |
-| 平滑圆角（squircle） | 33，且设备支持运行时着色器 | 使用普通圆角 |
-| Liquid Glass 底栏、卡片、滑块、开关 | 33 | 底栏和卡片使用常规样式；高级材质里仍可选 Liquid 但不生效，玻璃强度入口不显示 |
-| 液态涟漪（`LiquidRipple`） | 33 | 不显示涟漪 |
-| 起始页模糊过渡（`RenderEffect`） | 31 | 不应用模糊，其余动画不变 |
-| 通知权限请求 | 33 | 不请求，视为已授予 |
-| 莫奈取色（系统壁纸色） | 31 | 使用主题页所选的种子色或基准色 |
-| 色板预览中的系统强调色 | 31 | 使用中性色 |
-| 应用级深浅色同步（`setApplicationNightMode`） | 31 | 不同步，只影响应用自身界面 |
-| 图片解码（`ImageDecoder`） | 28 | 使用 `BitmapFactory` 按采样率解码 |
-| 显示模式读取（`Context.display`） | 30 | 使用 `defaultDisplay` |
-| 帧率节能平衡（`setFrameRatePowerSavingsBalanced`） | 35 | 不调用，刷新率仍由显示模式偏好决定 |
-| 颜色规范 2025 | 36 | 使用 2021 规范 |
+| Progressive top bar blur ("Top bar blur" in theme settings, off by default), frosted cards, blurred page background | 33, and the device supports runtime shaders | The top bar uses an opaque surface color and cards are translucent or solid, with no blur pipeline. The "Top bar blur" switch is hidden |
+| Flowing background (`BgEffectBackground`) | 33, and the device supports runtime shaders | Only the content is drawn, without the background effect |
+| Smooth corners (squircle) | 33, and the device supports runtime shaders | Ordinary rounded corners |
+| Liquid Glass bottom bar, cards, slider and switch | 33 | The bar and cards use the regular style. Liquid can still be picked under advanced materials but does nothing, and the glass intensity entry is hidden |
+| Liquid ripple (`LiquidRipple`) | 33 | No ripple |
+| Welcome flow blur transition (`RenderEffect`) | 31 | No blur. The rest of the animation is unchanged |
+| Notification permission request | 33 | Not requested, treated as granted |
+| Monet colors (from the system wallpaper) | 31 | The seed color picked on the theme page, or the baseline color |
+| System accent color in the palette preview | 31 | A neutral color |
+| App-level light and dark sync (`setApplicationNightMode`) | 31 | Not synced. Only the app's own UI is affected |
+| Image decoding (`ImageDecoder`) | 28 | `BitmapFactory` with a sample size |
+| Reading the display mode (`Context.display`) | 30 | `defaultDisplay` |
+| Frame rate power savings balance (`setFrameRatePowerSavingsBalanced`) | 35 | Not called. The refresh rate still follows the display mode preference |
+| Color spec 2025 | 36 | The 2021 spec |
 
-Liquid Glass 底栏在 API 33 及以上的效果：
+The Liquid Glass bottom bar on API 33 and above:
 
-<img src="images/home-miuix.png" width="240" alt="Miuix 风格主页，Liquid Glass 底栏">
+<img src="images/home-miuix.png" width="240" alt="Home page in the Miuix style with a Liquid Glass bottom bar">
 
-## 预测性返回
+## Predictive back
 
-`AndroidManifest.xml` 已声明 `enableOnBackInvokedCallback="true"`。三种模式：
+`AndroidManifest.xml` declares `enableOnBackInvokedCallback="true"`. There are three modes:
 
-| 模式 | 行为 |
+| Mode | Behavior |
 | --- | --- |
-| 关闭 | 由 `BackHandler` 直接返回上一页 |
-| 官方 | 由 `NavDisplay` 处理系统预测返回 |
-| 自定义 | 返回手势跟随手指位置 |
+| Off | `BackHandler` pops straight to the previous page |
+| Official | `NavDisplay` handles the system predictive back |
+| Custom | The back gesture follows the finger |
 
-各模式在 API 33 及以下设备上的表现未验证。
+How each mode behaves on API 33 and below has not been verified.
 
-## 设置页中的联动
+## Linked settings
 
-- 风格为 Material 时，高级材质、玻璃强度选项不显示。
-- 高级材质为 Liquid 且设备低于 API 33 时，主页背景的卡片材质不提供 Liquid。
-- 构建时传入 `-Pzeroui.style=miuix` 或 `material` 会固定风格，设置页不再显示界面风格选项。
+- With the Material style, the advanced material and glass intensity options are hidden.
+- With Liquid as the advanced material on a device below API 33, the home background card material does not offer Liquid.
+- Building with `-Pzeroui.style=miuix` or `material` fixes the style, and the settings page no longer shows the UI style option.
 
-## 验证状态
+## Verification status
 
-| 项目 | 状态 |
+| Item | Status |
 | --- | --- |
-| API 35 模拟器（Pixel 9 Pro）上的全部流程 | 已验证 |
-| API 33 及以上的门控分支 | 按代码核对，未逐项在设备上验证 |
-| API 32 及以下的降级分支 | 未验证（本机没有对应系统镜像） |
-| 低端 GPU 上的帧耗时 | 未验证 |
+| Every flow on an API 35 emulator (Pixel 9 Pro) | Verified |
+| Gated branches on API 33 and above | Checked against the code, not verified one by one on a device |
+| Fallback branches on API 32 and below | Not verified (no matching system image on this machine) |
+| Frame time on low-end GPUs | Not verified |
