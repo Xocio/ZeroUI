@@ -3,6 +3,10 @@ name: Release APK
 on:
   workflow_dispatch:
     inputs:
+      notes:
+        description: "更新日志，用分号分条；留空则列出提交记录"
+        required: false
+        default: ""
       tag:
         description: "Release tag; empty uses v<versionName>"
         required: false
@@ -39,6 +43,8 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
@@ -125,6 +131,25 @@ jobs:
           name: ZeroUI-${{ steps.meta.outputs.version }}
           path: dist/
 
+      - name: Write release notes
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: |
+          notes="$RUNNER_TEMP/notes.md"
+          printf '## 更新日志\n\n' > "$notes"
+          if [ -n "${NOTES//[[:space:]]/}" ]; then
+            printf '%s\n' "$NOTES" | sed 's/；/;/g' | tr ';' '\n' |
+              sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e '/^$/d' -e 's/^[-*][[:space:]]\{1,\}//' -e '/^[#>]/!s/^/- /' >> "$notes"
+          else
+            previous=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // empty')
+            if [ -n "$previous" ] && git rev-parse -q --verify "refs/tags/$previous" >/dev/null; then
+              git log --no-merges --pretty='- %s' "$previous..$GITHUB_SHA" >> "$notes"
+            else
+              git log --no-merges --pretty='- %s' -n 30 "$GITHUB_SHA" >> "$notes"
+            fi
+          fi
+          cat "$notes"
+
       - name: Publish GitHub release
         run: |
           flags=""
@@ -133,4 +158,4 @@ jobs:
           gh release create "${{ steps.meta.outputs.tag }}" dist/* \
             --target "$GITHUB_SHA" \
             --title "ZeroUI ${{ steps.meta.outputs.version }}" \
-            --generate-notes $flags
+            --notes-file "$RUNNER_TEMP/notes.md" $flags
