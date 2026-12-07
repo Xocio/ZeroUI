@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -22,17 +23,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import com.zeroui.kit.glass.BlurBackdrop
+import com.zeroui.kit.glass.LocalGlassHeader
+import com.zeroui.kit.glass.LocalOverlayHost
 import com.zeroui.kit.glass.LocalPageBackground
 import com.zeroui.kit.glass.PageGlassHost
 import com.zeroui.kit.glass.drawPageBackground
+import com.zeroui.kit.glass.isHyperGlass
 import com.zeroui.kit.theme.CardMaterial
+import com.zeroui.kit.theme.LocalTopBarBlur
 import com.zeroui.kit.theme.LocalTopBarStyle
 import com.zeroui.kit.theme.TopBarStyle
 import com.zeroui.kit.theme.isMaterial
 import top.yukonga.miuix.kmp.basic.FabPosition
 import top.yukonga.miuix.kmp.basic.ScrollBehavior
 import top.yukonga.miuix.kmp.basic.ToolbarPosition
-import top.yukonga.miuix.kmp.basic.TopAppBarDefaults as MiuixTopAppBarDefaults
+import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.material3.Text as MaterialText
 import androidx.compose.material3.TopAppBar as MaterialTopAppBar
@@ -40,6 +46,7 @@ import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior as MiuixScrollBehaviorFac
 import top.yukonga.miuix.kmp.basic.Scaffold as MiuixScaffold
 import top.yukonga.miuix.kmp.basic.SmallTopAppBar as MiuixSmallTopAppBar
 import top.yukonga.miuix.kmp.basic.TopAppBar as MiuixTopAppBar
+import top.yukonga.miuix.kmp.basic.TopAppBarDefaults as MiuixTopAppBarDefaults
 import top.yukonga.miuix.kmp.basic.TopAppBarState as MiuixTopAppBarState
 import top.yukonga.miuix.kmp.basic.rememberTopAppBarState as rememberMiuixTopAppBarState
 
@@ -70,26 +77,28 @@ fun Scaffold(
     } else {
         { padding -> PageGlassHost(glassPage, color) { content(padding) } }
     }
-    MiuixScaffold(
-        modifier = if (page != null) {
-            modifier.drawBehind {
-                drawRect(color)
-                drawPageBackground(page, color)
-            }
-        } else {
-            modifier
-        },
-        topBar = topBar,
-        bottomBar = bottomBar,
-        floatingActionButton = floatingActionButton,
-        floatingActionButtonPosition = floatingActionButtonPosition,
-        floatingToolbar = floatingToolbar,
-        floatingToolbarPosition = floatingToolbarPosition,
-        snackbarHost = snackbarHost,
-        containerColor = if (page != null) Color.Transparent else color,
-        contentWindowInsets = contentWindowInsets,
-        content = wrappedContent,
-    )
+    CompositionLocalProvider(LocalOverlayHost provides true) {
+        MiuixScaffold(
+            modifier = if (page != null) {
+                modifier.drawBehind {
+                    drawRect(color)
+                    drawPageBackground(page, color)
+                }
+            } else {
+                modifier
+            },
+            topBar = topBar,
+            bottomBar = bottomBar,
+            floatingActionButton = floatingActionButton,
+            floatingActionButtonPosition = floatingActionButtonPosition,
+            floatingToolbar = floatingToolbar,
+            floatingToolbarPosition = floatingToolbarPosition,
+            snackbarHost = snackbarHost,
+            containerColor = if (page != null) Color.Transparent else color,
+            contentWindowInsets = contentWindowInsets,
+            content = wrappedContent,
+        )
+    }
 }
 
 /** Miuix-typed scroll behavior backed by a Material one. */
@@ -129,6 +138,7 @@ fun rememberTopBarScrollBehavior(): TopBarScroll {
 /**
  * Top app bar; uses a single-line layout for the compact style or an empty title.
  * [color] overrides the container color; unspecified uses the surface of the active style.
+ * [backdrop] is the page under the bar, sampled by the HyperOS 4 glass bar.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -142,10 +152,33 @@ fun TopAppBar(
     actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopBarScroll? = null,
     titlePadding: Dp = MiuixTopAppBarDefaults.TitlePadding,
+    backdrop: BlurBackdrop? = null,
     bottomContent: @Composable () -> Unit = {},
 ) {
     val containerColor = color.takeIf { it != Color.Unspecified }
     val compact = LocalTopBarStyle.current == TopBarStyle.Compact || (title.isEmpty() && largeTitle.isEmpty())
+    if (isHyperGlass()) {
+        val userActions = actions
+        GlassTopAppBar(
+            title = title.ifEmpty { largeTitle },
+            modifier = modifier,
+            expandable = !compact,
+            progressiveBlur = LocalTopBarBlur.current && backdrop != null,
+            backdrop = backdrop?.layer,
+            largeTitle = largeTitle,
+            subtitle = subtitle,
+            scrollBehavior = scrollBehavior?.behavior,
+            navigationIcon = {
+                CompositionLocalProvider(LocalGlassHeader provides true, content = navigationIcon)
+            },
+            actions = {
+                val row = this
+                CompositionLocalProvider(LocalGlassHeader provides true) { row.userActions() }
+            },
+            bottomContent = bottomContent,
+        )
+        return
+    }
     if (!isMaterial()) {
         if (compact) {
             MiuixSmallTopAppBar(

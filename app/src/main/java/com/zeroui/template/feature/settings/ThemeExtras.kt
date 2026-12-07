@@ -10,6 +10,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,15 +54,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zeroui.template.R
 import com.zeroui.template.data.AppearanceCode
+import com.zeroui.template.core.vector
+import kotlinx.coroutines.flow.drop
 import com.zeroui.kit.components.TextField
 import com.zeroui.kit.components.TextButton
 import com.zeroui.kit.components.WindowDialog
 import top.yukonga.miuix.kmp.basic.ColorPalette
 import com.zeroui.kit.components.Icon
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Background
-import top.yukonga.miuix.kmp.icon.extended.Edit
-import top.yukonga.miuix.kmp.icon.extended.Image
+import top.yukonga.miuix.kmp.icon.symbol.Background
+import top.yukonga.miuix.kmp.icon.symbol.Edit
+import top.yukonga.miuix.kmp.icon.symbol.Image
 import com.zeroui.kit.components.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -153,7 +159,7 @@ internal fun KeyColorRow(
                 color = wallpaperColor,
                 selected = selected == 0,
                 label = stringResource(R.string.monet_key_color_wallpaper),
-                icon = MiuixIcons.Background,
+                icon = MiuixIcons.Symbol.Background.vector(),
                 onClick = onWallpaper,
             )
         }
@@ -163,7 +169,7 @@ internal fun KeyColorRow(
                     color = if (backgroundSeed != 0) Color(backgroundSeed) else neutral,
                     selected = fromBackground,
                     label = stringResource(R.string.monet_key_color_background),
-                    icon = MiuixIcons.Image,
+                    icon = MiuixIcons.Symbol.Image.vector(),
                     onClick = onBackground,
                 )
             }
@@ -177,7 +183,7 @@ internal fun KeyColorRow(
                 color = if (custom) Color(selected) else neutral,
                 selected = custom,
                 label = stringResource(R.string.monet_key_color_custom),
-                icon = MiuixIcons.Edit,
+                icon = MiuixIcons.Symbol.Edit.vector(),
                 onClick = onCustom,
             )
         }
@@ -408,7 +414,7 @@ internal fun ShareAppearanceDialog(show: Boolean, code: String, onDismiss: () ->
 @Composable
 internal fun ApplyAppearanceDialog(show: Boolean, onDismiss: () -> Unit, onApply: (String) -> Boolean) {
     val context = LocalContext.current
-    var text by remember(show) { mutableStateOf("") }
+    val input = remember(show) { TextFieldState() }
     var invalid by remember(show) { mutableStateOf(false) }
     LaunchedEffect(show) {
         if (!show) return@LaunchedEffect
@@ -416,8 +422,12 @@ internal fun ApplyAppearanceDialog(show: Boolean, onDismiss: () -> Unit, onApply
             context.getSystemService(ClipboardManager::class.java)
                 ?.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString()
         }.getOrNull().orEmpty()
-        if (AppearanceCode.looksLike(clip)) text = clip.trim()
+        if (AppearanceCode.looksLike(clip)) input.setTextAndPlaceCursorAtEnd(clip.trim())
     }
+    LaunchedEffect(input) {
+        snapshotFlow { input.text.toString() }.drop(1).collect { invalid = false }
+    }
+    val text = input.text.toString()
     WindowDialog(
         show = show,
         title = stringResource(R.string.apply_appearance),
@@ -426,11 +436,10 @@ internal fun ApplyAppearanceDialog(show: Boolean, onDismiss: () -> Unit, onApply
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             TextField(
-                value = text,
-                onValueChange = { text = it; invalid = false },
+                state = input,
                 label = stringResource(R.string.apply_appearance_hint),
                 useLabelAsPlaceholder = true,
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 modifier = Modifier.fillMaxWidth(),
             )
             if (invalid) {

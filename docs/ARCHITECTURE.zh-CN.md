@@ -18,14 +18,14 @@
 | `components` | 文本、按钮、卡片、列表行、输入、窗口、页面、图标和拖动排序 |
 | `navigation` | `ZeroNavHost`、`page`、`pushUnique`、`DeferUntilSettled` |
 | `motion` | 转场与动效减弱 |
-| `glass` | 模糊、液态玻璃控件和页面背景 |
+| `glass` | 模糊、液态玻璃控件、HyperOS 4 玻璃（`OverlayHost`、导航栏与侧边栏）和页面背景 |
 | `effect` | 流动背景和涟漪着色器 |
 
 ## `:app` 目录
 
 | 包 | 内容 |
 | --- | --- |
-| `core` | `AppContainer` 与 `appViewModel` |
+| `core` | `AppContainer`、`appViewModel` 与符号图标缓存 |
 | `data` | 设置模型与存储、分享码、背景图、更新检查、语言和日志 |
 | `navigation` | `AppRoute` |
 | `feature/welcome` | 起始页 |
@@ -51,6 +51,8 @@
 - `CardSlice`：懒加载列表中的分组行。
 - `ButtonVariant.Primary` / `Secondary`：按钮层级。
 - `ZeroPage` / `ZeroPageFrame`：带折叠顶栏和模糊效果的标准页面。
+
+选择 HyperOS 4 玻璃后，顶栏、对话框、底部面板、下拉菜单、标签栏，以及窗口内的按钮、卡片和输入框改用玻璃组件。对话框、底部面板和菜单采样由 `OverlayHost` 录制的屏幕内容，`OverlayHost` 包在应用根部。
 
 ## 页面与状态
 

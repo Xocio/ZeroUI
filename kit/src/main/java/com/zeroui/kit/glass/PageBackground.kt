@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -39,8 +40,12 @@ class PageBackground(val bitmap: ImageBitmap, val dim: Int, val cards: CardMater
 /** Background of the current page; null draws none. */
 val LocalPageBackground = staticCompositionLocalOf<PageBackground?> { null }
 
-/** Sampling layers for cards on a page background; both null means translucent cards. */
-class CardGlass(val blur: BlurBackdrop? = null, val liquid: LiquidBackdrop? = null)
+/**
+ * Sampling layers for cards on a page background; both null means translucent cards.
+ *
+ * @property hyper True when cards over [blur] use the HyperOS 4 glass.
+ */
+class CardGlass(val blur: BlurBackdrop? = null, val liquid: LiquidBackdrop? = null, val hyper: Boolean = false)
 
 /** Card material of the current page; null draws opaque cards. */
 val LocalCardGlass = staticCompositionLocalOf<CardGlass?> { null }
@@ -52,13 +57,15 @@ fun DrawScope.drawPageBackground(bg: PageBackground, veil: Color) {
     val scale = max(size.width / image.width, size.height / image.height)
     val w = (image.width * scale).roundToInt()
     val h = (image.height * scale).roundToInt()
-    drawImage(
-        image = image,
-        dstOffset = IntOffset(((size.width - w) / 2f).roundToInt(), ((size.height - h) / 2f).roundToInt()),
-        dstSize = IntSize(w, h),
-        filterQuality = FilterQuality.Low,
-    )
-    if (bg.dim > 0) drawRect(veil.copy(alpha = bg.dim / 100f))
+    clipRect {
+        drawImage(
+            image = image,
+            dstOffset = IntOffset(((size.width - w) / 2f).roundToInt(), ((size.height - h) / 2f).roundToInt()),
+            dstSize = IntSize(w, h),
+            filterQuality = FilterQuality.Low,
+        )
+        if (bg.dim > 0) drawRect(veil.copy(alpha = bg.dim / 100f))
+    }
 }
 
 /** Provides the card sampling layer for [content]. */
@@ -95,7 +102,10 @@ internal fun PageGlassHost(bg: PageBackground, base: Color, content: @Composable
                 key(bg, base) {
                     Box(Modifier.matchParentSize().graphicsLayer().layerBackdrop(layer))
                 }
-                CompositionLocalProvider(LocalCardGlass provides CardGlass(blur = backdrop), content = content)
+                CompositionLocalProvider(
+                    LocalCardGlass provides CardGlass(blur = backdrop, hyper = bg.cards == CardMaterial.Hyper),
+                    content = content,
+                )
             }
         }
         else -> CompositionLocalProvider(LocalCardGlass provides CardGlass(), content = content)

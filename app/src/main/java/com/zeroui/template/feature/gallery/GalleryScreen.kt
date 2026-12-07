@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -150,7 +152,7 @@ private fun ButtonsDemo() {
 
 @Composable
 private fun InputsDemo() {
-    var text by rememberSaveable { mutableStateOf("") }
+    val text = rememberTextFieldState()
     var checked by rememberSaveable { mutableStateOf(true) }
     var selected by rememberSaveable { mutableStateOf(false) }
     var slider by rememberSaveable { mutableFloatStateOf(0.4f) }
@@ -158,10 +160,9 @@ private fun InputsDemo() {
     Card(DemoCardModifier, contentPadding = PaddingValues(16.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             TextField(
-                value = text,
-                onValueChange = { text = it },
+                state = text,
                 label = stringResource(R.string.gallery_text_field),
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 modifier = Modifier.fillMaxWidth(),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {

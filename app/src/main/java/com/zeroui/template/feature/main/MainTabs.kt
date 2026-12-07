@@ -3,11 +3,12 @@ package com.zeroui.template.feature.main
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.zeroui.template.R
+import com.zeroui.template.core.vector
 import com.zeroui.template.data.AppSettings
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.GridView
-import top.yukonga.miuix.kmp.icon.extended.Layers
-import top.yukonga.miuix.kmp.icon.extended.Settings
+import top.yukonga.miuix.kmp.icon.symbol.GridView
+import top.yukonga.miuix.kmp.icon.symbol.Layers
+import top.yukonga.miuix.kmp.icon.symbol.Settings
 
 /** Top-level tabs; [removable] tabs can be hidden from the navigation bar. */
 enum class MainTab(@StringRes val labelRes: Int, val removable: Boolean) {
@@ -18,9 +19,9 @@ enum class MainTab(@StringRes val labelRes: Int, val removable: Boolean) {
 
 /** Icon of a tab. */
 fun mainTabIcon(tab: MainTab): ImageVector = when (tab) {
-    MainTab.Home -> MiuixIcons.GridView
-    MainTab.Components -> MiuixIcons.Layers
-    MainTab.Settings -> MiuixIcons.Settings
+    MainTab.Home -> MiuixIcons.Symbol.GridView.vector()
+    MainTab.Components -> MiuixIcons.Symbol.Layers.vector()
+    MainTab.Settings -> MiuixIcons.Symbol.Settings.vector()
 }
 
 /** Visible tabs in order and hidden tabs. */

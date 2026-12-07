@@ -12,9 +12,9 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -22,10 +22,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zeroui.kit.glass.isHyperGlass
 import com.zeroui.kit.theme.ZeroTheme
 import com.zeroui.kit.theme.isMaterial
 import top.yukonga.miuix.kmp.basic.SmallTitleDefaults
 import top.yukonga.miuix.kmp.basic.TabRowDefaults
+import top.yukonga.miuix.kmp.glass.GlassScrollableTabRow
+import top.yukonga.miuix.kmp.glass.GlassTabRow
 import androidx.compose.material3.Text as MaterialText
 import top.yukonga.miuix.kmp.basic.SmallTitle as MiuixSmallTitle
 import top.yukonga.miuix.kmp.basic.TabRow as MiuixTabRow
@@ -52,6 +55,9 @@ fun SectionTitle(
     }
 }
 
+/** Largest tab count laid out with equal widths in the HyperOS 4 glass style. */
+private const val GlassTabRowMaxTabs = 4
+
 /** Segmented tab selector. */
 @Composable
 fun TabRow(
@@ -60,6 +66,26 @@ fun TabRow(
     onTabSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (isHyperGlass()) {
+        if (tabs.size > GlassTabRowMaxTabs) {
+            GlassScrollableTabRow(
+                tabs = tabs,
+                selectedIndex = selectedTabIndex,
+                onSelect = onTabSelected,
+                backdrop = null,
+                modifier = modifier,
+            )
+        } else {
+            GlassTabRow(
+                tabs = tabs,
+                selectedIndex = selectedTabIndex,
+                onSelect = onTabSelected,
+                backdrop = null,
+                modifier = modifier,
+            )
+        }
+        return
+    }
     if (!isMaterial()) {
         MiuixTabRow(
             tabs = tabs,

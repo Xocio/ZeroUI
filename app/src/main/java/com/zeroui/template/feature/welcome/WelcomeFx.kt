@@ -84,6 +84,7 @@ import androidx.compose.ui.unit.sp
 import com.zeroui.kit.glass.LiquidBackdrop
 import com.kyant.shapes.RoundedRectangle
 import com.zeroui.template.R
+import com.zeroui.template.core.vector
 import com.zeroui.kit.motion.ZeroMotion
 import com.zeroui.kit.glass.liquidGlass
 import kotlinx.coroutines.delay
@@ -94,8 +95,8 @@ import com.zeroui.kit.components.IconButton
 import com.zeroui.kit.components.Text
 import com.zeroui.kit.components.TextButton
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.icon.extended.Refresh
+import top.yukonga.miuix.kmp.icon.symbol.Back
+import top.yukonga.miuix.kmp.icon.symbol.Refresh
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -755,7 +756,7 @@ internal fun AgreementPage(doc: AgreementDoc, onBack: () -> Unit, modifier: Modi
             backgroundColor = Color.White.copy(alpha = 0.8f),
         ) {
             Icon(
-                imageVector = MiuixIcons.Back,
+                imageVector = MiuixIcons.Symbol.Back.vector(),
                 contentDescription = stringResource(R.string.back),
                 tint = TitleColor,
             )
@@ -828,7 +829,7 @@ internal fun StatusListCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = MiuixIcons.Refresh,
+                    imageVector = MiuixIcons.Symbol.Refresh.vector(),
                     contentDescription = null,
                     tint = SubtitleColor,
                     modifier = Modifier

@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "com.zeroui.kit"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
@@ -41,12 +45,14 @@ dependencies {
     api(libs.compose.ui.graphics)
     api(libs.compose.material3)
     api(libs.miuix.ui)
-    api(libs.miuix.icons)
+    api(libs.miuix.icons.symbol)
     api(libs.miuix.nav)
     api(libs.androidx.navigationevent.compose)
 
     implementation(libs.miuix.preference)
     implementation(libs.miuix.blur)
+    implementation(libs.miuix.material)
+    implementation(libs.miuix.glass)
     implementation(libs.materialkolor.utilities)
     implementation(libs.kyant.backdrop)
     implementation(libs.kyant.shapes)

@@ -38,7 +38,6 @@ import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.ThemeColorSpec
 import top.yukonga.miuix.kmp.theme.ThemeController
-import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
 import androidx.compose.material3.LocalContentColor as MaterialLocalContentColor
 import top.yukonga.miuix.kmp.theme.LocalContentColor as MiuixLocalContentColor
 
@@ -117,8 +116,9 @@ fun ZeroTheme(
     SystemBarAppearance(dark)
     LaunchedEffect(settings.darkMode) { syncApplicationNightMode(context, settings.darkMode) }
 
-    val controller = remember(dark, settings.dynamicColor, settings.seedColor, settings.palette, material) {
+    val controller = remember(dark, settings.dynamicColor, settings.seedColor, settings.palette, settings.colorSpec, material) {
         val keyed = settings.dynamicColor && settings.seedColor != 0
+        val palette = if (keyed) settings.palette else PaletteStyle.TonalSpot
         ThemeController(
             colorSchemeMode = if (settings.dynamicColor || material) {
                 ColorSchemeMode.MonetSystem
@@ -130,14 +130,24 @@ fun ZeroTheme(
                 material && !settings.dynamicColor -> Color(MaterialBaselineSeed)
                 else -> null
             },
-            colorSpec = if (UseColorSpec2025) ThemeColorSpec.Spec2025 else ThemeColorSpec.Spec2021,
-            paletteStyle = if (keyed) settings.palette.toMiuix() else ThemePaletteStyle.TonalSpot,
+            colorSpec = if (settings.colorSpec.resolve(palette) == 2025) {
+                ThemeColorSpec.Spec2025
+            } else {
+                ThemeColorSpec.Spec2021
+            },
+            paletteStyle = palette.toMiuix(),
             isDark = dark,
         )
     }
     val black = settings.pureBlack && dark
     val materialColors = if (material) {
-        val scheme = rememberMaterialColorScheme(dark, settings.dynamicColor, settings.seedColor, settings.palette)
+        val scheme = rememberMaterialColorScheme(
+            dark,
+            settings.dynamicColor,
+            settings.seedColor,
+            settings.palette,
+            settings.colorSpec,
+        )
         remember(scheme, black) { if (black) scheme.pureBlack() else scheme }
     } else {
         null

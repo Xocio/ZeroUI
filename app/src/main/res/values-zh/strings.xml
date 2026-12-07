@@ -28,6 +28,10 @@
     <string name="check_update">检测更新</string>
     <string name="check_update_sub">检查是否有可用的新版本</string>
     <string name="close">关闭</string>
+    <string name="color_spec">色彩规范</string>
+    <string name="color_spec_fixed_2021">该配色风格仅提供 2021 规范</string>
+    <string name="color_spec_fixed_2026">CMF 固定使用 2026 规范</string>
+    <string name="color_spec_sub">由主题色生成配色时采用的规则版本</string>
     <string name="contributor_role_author">作者</string>
     <string name="contributors_sub">为本项目做出贡献的人</string>
     <string name="contributors_title">贡献者</string>
@@ -182,6 +186,7 @@
     <string name="monet_key_color_custom">自定义</string>
     <string name="monet_key_color_wallpaper">跟随壁纸</string>
     <string name="monet_palette_style">配色风格</string>
+    <string name="monet_style_cmf">CMF</string>
     <string name="monet_style_content">内容取色</string>
     <string name="monet_style_expressive">表现力</string>
     <string name="monet_style_fidelity">高保真</string>

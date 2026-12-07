@@ -2,6 +2,7 @@ package com.zeroui.template.feature.settings
 
 import com.zeroui.kit.navigation.PageTransition
 import com.zeroui.kit.theme.CardMaterial
+import com.zeroui.kit.theme.ColorSpecMode
 import com.zeroui.kit.theme.DialogPosition
 import com.zeroui.kit.theme.GlassMode
 import com.zeroui.kit.theme.ListDensity
@@ -151,6 +152,7 @@ internal fun ThemeSettingsPage(
                                         }
                                     )
                                 }
+                                ColorSpecPreference(controller)
                             }
                         }
                     }
@@ -297,7 +299,9 @@ internal fun ThemeSettingsPage(
                     onClick = onNavTabs
                 )
 
-                AnimatedVisibility(visible = isMaterial() || controller.glassMode == GlassMode.Off) {
+                AnimatedVisibility(
+                    visible = isMaterial() || controller.glassMode == GlassMode.Off || controller.glassMode == GlassMode.Hyper,
+                ) {
                     DropdownPreference(
                         title = stringResource(R.string.nav_labels),
                         startAction = { PreferenceIcon(SettingIcons.navLabels) },
@@ -479,7 +483,28 @@ private val MonetPaletteStyleLabels = listOf(
     R.string.monet_style_monochrome,
     R.string.monet_style_fidelity,
     R.string.monet_style_content,
+    R.string.monet_style_cmf,
 )
+
+/** Color specification of generated palettes; fixed for styles with a single specification. */
+@Composable
+private fun ColorSpecPreference(controller: AppController) {
+    val palette = if (controller.monetKeyColor != 0) controller.monetPaletteStyle else PaletteStyle.TonalSpot
+    val summary = when {
+        palette == PaletteStyle.Cmf -> R.string.color_spec_fixed_2026
+        !palette.supportsSpec2025 -> R.string.color_spec_fixed_2021
+        else -> R.string.color_spec_sub
+    }
+    DropdownPreference(
+        title = stringResource(R.string.color_spec),
+        startAction = { PreferenceIcon(SettingIcons.colorSpec) },
+        summary = stringResource(summary),
+        items = ColorSpecMode.entries.map { stringResource(it.labelRes) },
+        selectedIndex = controller.colorSpec.ordinal,
+        onSelectedIndexChange = { controller.setColorSpec(ColorSpecMode.entries[it]) },
+        enabled = summary == R.string.color_spec_sub,
+    )
+}
 
 @Composable
 private fun ThemeCard(content: @Composable () -> Unit) {

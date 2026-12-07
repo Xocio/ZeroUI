@@ -49,8 +49,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zeroui.template.R
 import com.zeroui.template.data.HomeBackground
+import com.zeroui.template.core.vector
 import com.zeroui.kit.theme.isMaterial
 import com.zeroui.kit.glass.isLiquidGlassSupported
+import com.zeroui.kit.glass.shaderUsable
 import com.zeroui.kit.components.Badge
 import com.zeroui.kit.components.PreferenceIcon
 import com.zeroui.kit.components.SettingIcons
@@ -65,7 +67,7 @@ import kotlinx.coroutines.withContext
 import com.zeroui.kit.components.Icon
 import com.zeroui.kit.components.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import java.io.File
 import kotlin.math.abs
@@ -165,7 +167,11 @@ internal fun HomeBackgroundPage(pad: PaddingValues, toast: (String) -> Unit) {
                         )
 
                         val materials = CardMaterial.entries.filter {
-                            it != CardMaterial.Liquid || (isLiquidGlassSupported() && !isMaterial())
+                            when (it) {
+                                CardMaterial.Liquid -> isLiquidGlassSupported() && !isMaterial()
+                                CardMaterial.Hyper -> shaderUsable() && !isMaterial()
+                                else -> true
+                            }
                         }
                         DropdownPreference(
                             title = stringResource(R.string.home_bg_cards),
@@ -346,7 +352,7 @@ private fun HistoryThumb(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = MiuixIcons.Ok,
+                    imageVector = MiuixIcons.Symbol.Ok.vector(),
                     contentDescription = stringResource(R.string.home_bg_in_use),
                     tint = Color.White,
                     modifier = Modifier.size(14.dp)

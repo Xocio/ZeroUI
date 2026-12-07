@@ -35,14 +35,17 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zeroui.kit.glass.LiquidToggle
 import com.zeroui.kit.glass.LocalLiquidIntensity
+import com.zeroui.kit.glass.LocalOverlayBackdrop
+import com.zeroui.kit.glass.isHyperGlass
 import com.zeroui.kit.glass.isLiquidEnabled
 import com.zeroui.kit.theme.ListDensity
 import com.zeroui.kit.theme.LocalListDensity
 import com.zeroui.kit.theme.ProvideContentColor
 import com.zeroui.kit.theme.isMaterial
 import top.yukonga.miuix.kmp.basic.BasicComponentDefaults
+import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import androidx.compose.material3.Icon as MaterialIcon
 import androidx.compose.material3.Text as MaterialText
 import top.yukonga.miuix.kmp.basic.BasicComponent as MiuixBasicComponent
@@ -344,6 +347,21 @@ fun DropdownPreference(
     insideMargin: PaddingValues = rowMargin(),
     enabled: Boolean = true,
 ) {
+    if (isHyperGlass()) {
+        GlassDropdownPreference(
+            onSelectedIndexChange = onSelectedIndexChange,
+            items = items,
+            selectedIndex = selectedIndex,
+            title = title,
+            backdrop = LocalOverlayBackdrop.current?.layer,
+            modifier = modifier,
+            enabled = enabled,
+            summary = summary,
+            startAction = startAction,
+            insideMargin = insideMargin,
+        )
+        return
+    }
     if (!isMaterial()) {
         MiuixDropdownPreference(
             items = items,
@@ -410,7 +428,7 @@ fun DropdownPreference(
                         trailingIcon = if (selected) {
                             {
                                 MaterialIcon(
-                                    imageVector = MiuixIcons.Ok,
+                                    imageVector = MiuixIcons.Symbol.Ok.vector(),
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(24.dp),

@@ -78,13 +78,14 @@ import com.zeroui.template.feature.settings.homeTitleText
 import com.zeroui.template.feature.settings.okAccentColor
 import com.zeroui.template.feature.settings.okContainerColor
 import com.zeroui.template.navigation.AppRoute
+import com.zeroui.template.core.vector
 import com.zeroui.kit.components.PullToRefresh
 import top.yukonga.miuix.kmp.basic.SnackbarHost
 import top.yukonga.miuix.kmp.basic.SnackbarHostState
 import top.yukonga.miuix.kmp.basic.TooltipBox
 import com.zeroui.kit.components.rememberPullRefreshState
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Settings
+import top.yukonga.miuix.kmp.icon.symbol.Settings
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.zeroui.kit.components.PressFeedback
 
@@ -161,6 +162,7 @@ fun HomeScreen(
                             homeTitleText(stringResource(R.string.app_name))
                         },
                         scrollBehavior = scrollBehavior,
+                        backdrop = topBarBackdrop,
                         actions = {
                             AnimatedContent(
                                 targetState = editing,
@@ -197,7 +199,7 @@ fun HomeScreen(
                                         TooltipBox(text = settingsText) {
                                             IconButton(onClick = { onNavigate(AppRoute.AppSettings) }) {
                                                 Icon(
-                                                    imageVector = MiuixIcons.Settings,
+                                                    imageVector = MiuixIcons.Symbol.Settings.vector(),
                                                     contentDescription = settingsText,
                                                     tint = MiuixTheme.colorScheme.onSurface,
                                                 )

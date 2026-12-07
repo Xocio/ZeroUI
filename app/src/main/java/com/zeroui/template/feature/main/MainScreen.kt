@@ -38,12 +38,18 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.zeroui.kit.components.ConfirmDialog
 import com.zeroui.kit.components.Icon
+import com.zeroui.kit.components.NavBarItem
+import com.zeroui.kit.glass.HyperNavigationBar
+import com.zeroui.kit.glass.HyperNavigationRail
+import com.zeroui.kit.glass.HyperNavigationRailWidth
 import com.zeroui.kit.glass.LiquidBottomTab
 import com.zeroui.kit.glass.LiquidBottomTabs
 import com.zeroui.kit.glass.LocalLiquidBottomTabActive
 import com.zeroui.kit.glass.LocalLiquidIntensity
 import com.zeroui.kit.glass.LocalPageBackground
+import com.zeroui.kit.glass.frostedEdge
 import com.zeroui.kit.glass.frostedGlass
+import com.zeroui.kit.glass.isHyperGlass
 import com.zeroui.kit.glass.isLiquidGlassSupported
 import com.zeroui.kit.glass.liquidSource
 import com.zeroui.kit.glass.rememberBlurBackdrop
@@ -52,6 +58,7 @@ import com.zeroui.kit.glass.rememberSquircleShape
 import com.zeroui.kit.motion.LocalReducedMotion
 import com.zeroui.kit.theme.GlassMode
 import com.zeroui.kit.theme.LocalGlassMode
+import com.zeroui.kit.theme.ZeroTheme
 import com.zeroui.kit.theme.isMaterial
 import com.zeroui.template.BuildConfig
 import com.zeroui.template.R
@@ -107,6 +114,7 @@ private val RailMinWidth = 600.dp
 private val NavGlassWidth = 200.dp
 private val NavGlassHeight = 56.dp
 private val LiquidNavBottomGap = 28.dp
+private val HyperNavHorizontalPadding = 24.dp
 private const val AutoCheckIntervalMs = 6 * 60 * 60 * 1000L
 private const val NavRetreatSpan = 0.6f
 
@@ -202,6 +210,7 @@ fun MainScreen(
 
     val glassMode = LocalGlassMode.current
     val liquid = glassMode == GlassMode.Liquid && isLiquidGlassSupported()
+    val hyper = isHyperGlass()
     val docked = glassMode == GlassMode.Off
     val backdrop = if (liquid) null else rememberBlurBackdrop()
     val liquidBackdrop = rememberLiquidBackdrop()
@@ -250,11 +259,13 @@ fun MainScreen(
     val floatingBar: @Composable () -> Unit = {
         FloatingNavigationBar(
             color = if (backdrop != null) Color.Transparent else MiuixTheme.colorScheme.surfaceContainer,
-            modifier = Modifier.frostedGlass(
-                backdrop = backdrop,
-                shape = navShape,
-                tint = MiuixTheme.colorScheme.surfaceContainer.copy(alpha = 0.6f),
-            ),
+            modifier = Modifier
+                .frostedGlass(
+                    backdrop = backdrop,
+                    shape = navShape,
+                    tint = MiuixTheme.colorScheme.surfaceContainer.copy(alpha = 0.6f),
+                )
+                .frostedEdge(backdrop, navShape, ZeroTheme.isDark),
         ) {
             visibleTabs.forEach { entry ->
                 FloatingNavigationBarItem(
@@ -285,6 +296,28 @@ fun MainScreen(
                 )
             }
         }
+    }
+    val navItems = visibleTabs.map { NavBarItem(stringResource(it.labelRes), mainTabIcon(it)) }
+    val navBadge: (Int) -> (@Composable () -> Unit)? = { index -> visibleTabs.getOrNull(index)?.let(tabBadge) }
+    val hyperBar: @Composable () -> Unit = {
+        HyperNavigationBar(
+            items = navItems,
+            selectedIndex = visibleTabs.indexOf(tab),
+            onSelect = goToTab,
+            backdrop = backdrop,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = HyperNavHorizontalPadding),
+            showLabels = navLabels != NavLabelMode.IconOnly,
+            badge = navBadge,
+        )
+    }
+    val hyperRail: @Composable () -> Unit = {
+        HyperNavigationRail(
+            items = navItems,
+            selectedIndex = visibleTabs.indexOf(tab),
+            onSelect = goToTab,
+            backdrop = backdrop,
+            badge = navBadge,
+        )
     }
     val rail: @Composable () -> Unit = {
         NavigationRail {
@@ -345,6 +378,19 @@ fun MainScreen(
     CompositionLocalProvider(LocalPageBackground provides pageBackground) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize().background(background)) {
             when {
+                maxWidth >= RailMinWidth && railAllowed && hyper -> Box(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .then(if (backdrop != null) Modifier.blurSource(backdrop) else Modifier)
+                            .padding(start = HyperNavigationRailWidth),
+                    ) {
+                        tabs(0.dp)
+                    }
+                    Box(modifier = Modifier.retreatWhenCovered(navTransition, NavEdge.Start, reducedMotion)) {
+                        hyperRail()
+                    }
+                }
                 maxWidth >= RailMinWidth && railAllowed -> Row(modifier = Modifier.fillMaxSize()) {
                     Box(modifier = Modifier.retreatWhenCovered(navTransition, NavEdge.Start, reducedMotion)) {
                         if (material) materialRail() else rail()
@@ -398,7 +444,11 @@ fun MainScreen(
                         tabs(if (docked) DockedNavBottomPadding else NavBottomPadding)
                     }
                     Box(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(bottomRetreat)) {
-                        if (docked) dockedBar() else floatingBar()
+                        when {
+                            docked -> dockedBar()
+                            hyper -> hyperBar()
+                            else -> floatingBar()
+                        }
                     }
                 }
             }

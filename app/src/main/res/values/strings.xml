@@ -29,6 +29,10 @@
     <string name="check_update">Check for updates</string>
     <string name="check_update_sub">Check whether a new version is available</string>
     <string name="close">Close</string>
+    <string name="color_spec">Color specification</string>
+    <string name="color_spec_fixed_2021">This palette style only has the 2021 specification</string>
+    <string name="color_spec_fixed_2026">CMF always uses the 2026 specification</string>
+    <string name="color_spec_sub">Rule set used to build the palette from the key color</string>
     <string name="contributor_role_author">Author</string>
     <string name="contributors_sub">People who have contributed to this project</string>
     <string name="contributors_title">Contributors</string>
@@ -183,6 +187,7 @@
     <string name="monet_key_color_custom">Custom</string>
     <string name="monet_key_color_wallpaper">Follow wallpaper</string>
     <string name="monet_palette_style">Palette style</string>
+    <string name="monet_style_cmf">CMF</string>
     <string name="monet_style_content">Content</string>
     <string name="monet_style_expressive">Expressive</string>
     <string name="monet_style_fidelity">Fidelity</string>

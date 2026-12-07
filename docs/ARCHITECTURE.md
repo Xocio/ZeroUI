@@ -18,14 +18,14 @@ Shared components go in `:kit`. Components that belong to one feature go in that
 | `components` | Text, buttons, cards, list rows, inputs, windows, pages, icons and drag reordering |
 | `navigation` | `ZeroNavHost`, `page`, `pushUnique`, `DeferUntilSettled` |
 | `motion` | Transitions and reduced motion |
-| `glass` | Blur, Liquid Glass controls and page backgrounds |
+| `glass` | Blur, Liquid Glass controls, HyperOS 4 glass (`OverlayHost`, navigation bar and rail) and page backgrounds |
 | `effect` | Flowing background and ripple shaders |
 
 ## `:app` packages
 
 | Package | Contents |
 | --- | --- |
-| `core` | `AppContainer` and `appViewModel` |
+| `core` | `AppContainer`, `appViewModel` and the symbol icon cache |
 | `data` | Settings model and storage, share codes, background image, update check, language and logs |
 | `navigation` | `AppRoute` |
 | `feature/welcome` | Welcome flow |
@@ -51,6 +51,8 @@ Components dispatch on the active style inside `:kit`:
 - `CardSlice`: a grouped row for lazy lists.
 - `ButtonVariant.Primary` / `Secondary`: button emphasis.
 - `ZeroPage` / `ZeroPageFrame`: the standard page with a collapsing top bar and blur.
+
+With the HyperOS 4 glass selected, the top bar, dialogs, bottom sheets, dropdown menus, tab rows and the buttons, cards and text fields inside windows switch to the glass components. Dialogs, sheets and menus sample the screen recorded by `OverlayHost`, which wraps the app root.
 
 ## Pages and state
 

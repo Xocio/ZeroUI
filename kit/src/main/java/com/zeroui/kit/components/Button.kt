@@ -9,13 +9,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.isUnspecified
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import com.zeroui.kit.glass.LocalGlassHeader
+import com.zeroui.kit.glass.LocalGlassWindow
+import com.zeroui.kit.theme.MiuixButtonTextStyle
 import com.zeroui.kit.theme.isMaterial
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.IconButtonDefaults
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
+import top.yukonga.miuix.kmp.glass.GlassIconButton
 import androidx.compose.material3.Button as MaterialButton
 import androidx.compose.material3.ButtonDefaults as MaterialButtonDefaults
 import androidx.compose.material3.IconButton as MaterialIconButton
@@ -111,6 +118,17 @@ fun TextButton(
     insideMargin: PaddingValues = ButtonDefaults.InsideMargin,
     textStyle: TextStyle? = null,
 ) {
+    if (!isMaterial() && LocalGlassWindow.current && containerColor.isUnspecified && contentColor.isUnspecified) {
+        GlassDialogButton(
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            role = if (variant == ButtonVariant.Primary) GlassDialogButtonRole.Primary else GlassDialogButtonRole.Normal,
+        ) {
+            Text(text = text, style = textStyle ?: MiuixButtonTextStyle)
+        }
+        return
+    }
     if (!isMaterial()) {
         val base = if (variant == ButtonVariant.Primary) {
             ButtonDefaults.textButtonColorsPrimary()
@@ -186,6 +204,10 @@ fun IconButton(
     content: @Composable () -> Unit,
 ) {
     if (!isMaterial()) {
+        if (LocalGlassHeader.current && enabled) {
+            GlassIconButton(onClick = onClick, modifier = modifier, content = content)
+            return
+        }
         MiuixIconButton(
             onClick = onClick,
             modifier = modifier,

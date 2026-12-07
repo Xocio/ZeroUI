@@ -28,6 +28,10 @@
     <string name="check_update">Проверить обновления</string>
     <string name="check_update_sub">Проверить, доступна ли новая версия</string>
     <string name="close">Закрыть</string>
+    <string name="color_spec">Цветовая спецификация</string>
+    <string name="color_spec_fixed_2021">Для этого стиля палитры есть только спецификация 2021</string>
+    <string name="color_spec_fixed_2026">CMF всегда использует спецификацию 2026</string>
+    <string name="color_spec_sub">Набор правил построения палитры из ключевого цвета</string>
     <string name="contributor_role_author">Автор</string>
     <string name="contributors_sub">Люди, внёсшие вклад в проект</string>
     <string name="contributors_title">Участники</string>
@@ -182,6 +186,7 @@
     <string name="monet_key_color_custom">Свой цвет</string>
     <string name="monet_key_color_wallpaper">Из обоев</string>
     <string name="monet_palette_style">Стиль палитры</string>
+    <string name="monet_style_cmf">CMF</string>
     <string name="monet_style_content">По содержимому</string>
     <string name="monet_style_expressive">Выразительный</string>
     <string name="monet_style_fidelity">Точный</string>

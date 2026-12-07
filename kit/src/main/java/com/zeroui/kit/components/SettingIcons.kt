@@ -1,44 +1,43 @@
 package com.zeroui.kit.components
 
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.VerticalSplit
-import top.yukonga.miuix.kmp.icon.extended.Background
-import top.yukonga.miuix.kmp.icon.extended.Album
-import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.icon.extended.Contacts
-import top.yukonga.miuix.kmp.icon.extended.File
-import top.yukonga.miuix.kmp.icon.extended.Forward
-import top.yukonga.miuix.kmp.icon.extended.GridView
-import top.yukonga.miuix.kmp.icon.extended.Hide
-import top.yukonga.miuix.kmp.icon.extended.Show
-import top.yukonga.miuix.kmp.icon.extended.Image
-import top.yukonga.miuix.kmp.icon.extended.Import
-import top.yukonga.miuix.kmp.icon.extended.Info
-import top.yukonga.miuix.kmp.icon.extended.Layers
-import top.yukonga.miuix.kmp.icon.extended.Link
-import top.yukonga.miuix.kmp.icon.extended.ListView
-import top.yukonga.miuix.kmp.icon.extended.MoreCircle
-import top.yukonga.miuix.kmp.icon.extended.Notes
-import top.yukonga.miuix.kmp.icon.extended.Pause
-import top.yukonga.miuix.kmp.icon.extended.Play
-import top.yukonga.miuix.kmp.icon.extended.Refresh
-import top.yukonga.miuix.kmp.icon.extended.Rename
-import top.yukonga.miuix.kmp.icon.extended.Reset
-import top.yukonga.miuix.kmp.icon.extended.Share
-import top.yukonga.miuix.kmp.icon.extended.Sidebar
-import top.yukonga.miuix.kmp.icon.extended.Sort
-import top.yukonga.miuix.kmp.icon.extended.Stopwatch
-import top.yukonga.miuix.kmp.icon.extended.Theme
-import top.yukonga.miuix.kmp.icon.extended.Translate
-import top.yukonga.miuix.kmp.icon.extended.Trim
-import top.yukonga.miuix.kmp.icon.extended.Tune
-import top.yukonga.miuix.kmp.icon.extended.Update
-import top.yukonga.miuix.kmp.icon.extended.VolumeUp
-import top.yukonga.miuix.kmp.icon.extended.ZoomOut
+import top.yukonga.miuix.kmp.icon.symbol.Album1
+import top.yukonga.miuix.kmp.icon.symbol.Back
+import top.yukonga.miuix.kmp.icon.symbol.Background
+import top.yukonga.miuix.kmp.icon.symbol.Contacts
+import top.yukonga.miuix.kmp.icon.symbol.File
+import top.yukonga.miuix.kmp.icon.symbol.Filter
+import top.yukonga.miuix.kmp.icon.symbol.Forward
+import top.yukonga.miuix.kmp.icon.symbol.GridView
+import top.yukonga.miuix.kmp.icon.symbol.Hide
+import top.yukonga.miuix.kmp.icon.symbol.Image
+import top.yukonga.miuix.kmp.icon.symbol.Import
+import top.yukonga.miuix.kmp.icon.symbol.Info
+import top.yukonga.miuix.kmp.icon.symbol.Layers
+import top.yukonga.miuix.kmp.icon.symbol.Link
+import top.yukonga.miuix.kmp.icon.symbol.ListView
+import top.yukonga.miuix.kmp.icon.symbol.MoreCircle
+import top.yukonga.miuix.kmp.icon.symbol.Notes
+import top.yukonga.miuix.kmp.icon.symbol.Pause
+import top.yukonga.miuix.kmp.icon.symbol.Refresh
+import top.yukonga.miuix.kmp.icon.symbol.Rename
+import top.yukonga.miuix.kmp.icon.symbol.Reset
+import top.yukonga.miuix.kmp.icon.symbol.Share
+import top.yukonga.miuix.kmp.icon.symbol.Show
+import top.yukonga.miuix.kmp.icon.symbol.Sidebar
+import top.yukonga.miuix.kmp.icon.symbol.Sort1
+import top.yukonga.miuix.kmp.icon.symbol.Stopwatch
+import top.yukonga.miuix.kmp.icon.symbol.Theme
+import top.yukonga.miuix.kmp.icon.symbol.Translate
+import top.yukonga.miuix.kmp.icon.symbol.Tune
+import top.yukonga.miuix.kmp.icon.symbol.Update
+import top.yukonga.miuix.kmp.icon.symbol.VerticalSplit
+import top.yukonga.miuix.kmp.icon.symbol.VolumeUp
+import top.yukonga.miuix.kmp.icon.symbol.ZoomOut
 
 object SettingIcons {
 
-    val layers = SettingIcon({ MiuixIcons.Layers }, { RoundedIcons.Layers }, IconHue.Indigo)
+    val layers = SettingIcon({ MiuixIcons.Symbol.Layers.vector() }, { RoundedIcons.Layers }, IconHue.Indigo)
 
 
 
@@ -46,7 +45,7 @@ object SettingIcons {
 
 
 
-    val apps = SettingIcon({ MiuixIcons.GridView }, { RoundedIcons.Apps }, IconHue.Indigo)
+    val apps = SettingIcon({ MiuixIcons.Symbol.GridView.vector() }, { RoundedIcons.Apps }, IconHue.Indigo)
 
 
 
@@ -61,106 +60,108 @@ object SettingIcons {
 
 
 
-    val tune = SettingIcon({ MiuixIcons.Tune }, { RoundedIcons.Tune }, IconHue.Blue)
+    val tune = SettingIcon({ MiuixIcons.Symbol.Tune.vector() }, { RoundedIcons.Tune }, IconHue.Blue)
 
     /** Trim */
 
 
-    val share = SettingIcon({ MiuixIcons.Share }, { RoundedIcons.Share }, IconHue.Blue)
+    val share = SettingIcon({ MiuixIcons.Symbol.Share.vector() }, { RoundedIcons.Share }, IconHue.Blue)
 
 
-    val reset = SettingIcon({ MiuixIcons.Reset }, { RoundedIcons.RestartAlt }, IconHue.Orange)
+    val reset = SettingIcon({ MiuixIcons.Symbol.Reset.vector() }, { RoundedIcons.RestartAlt }, IconHue.Orange)
 
 
-    val importData = SettingIcon({ MiuixIcons.Import }, { RoundedIcons.FileDownload }, IconHue.Teal)
-
-
-
+    val importData = SettingIcon({ MiuixIcons.Symbol.Import.vector() }, { RoundedIcons.FileDownload }, IconHue.Teal)
 
 
 
 
 
-    val translate = SettingIcon({ MiuixIcons.Translate }, { RoundedIcons.Translate }, IconHue.Blue)
 
 
 
-    val theme = SettingIcon({ MiuixIcons.Theme }, { RoundedIcons.Palette }, IconHue.Pink)
-
-    val uiStyle = SettingIcon({ MiuixIcons.VerticalSplit }, { RoundedIcons.DisplaySettings }, IconHue.Indigo)
+    val translate = SettingIcon({ MiuixIcons.Symbol.Translate.vector() }, { RoundedIcons.Translate }, IconHue.Blue)
 
 
 
-    val monet = SettingIcon({ MiuixIcons.Background }, { RoundedIcons.Wallpaper }, IconHue.Pink)
+    val theme = SettingIcon({ MiuixIcons.Symbol.Theme.vector() }, { RoundedIcons.Palette }, IconHue.Pink)
 
-    val keyColor = SettingIcon({ MiuixIcons.Theme }, { RoundedIcons.Colorize }, IconHue.Pink)
-
-    val paletteStyle = SettingIcon({ MiuixIcons.Album }, { RoundedIcons.Style }, IconHue.Purple)
-
-    val resetAppearance = SettingIcon({ MiuixIcons.Reset }, { RoundedIcons.RestartAlt }, IconHue.Orange)
-
-    val pureBlack = SettingIcon({ MiuixIcons.Show }, { RoundedIcons.DarkMode }, IconHue.Gray)
-
-    val reduceMotion = SettingIcon({ MiuixIcons.Pause }, { RoundedIcons.Animation }, IconHue.Teal)
-
-    val iconStyle = SettingIcon({ MiuixIcons.Image }, { RoundedIcons.Interests }, IconHue.Purple)
+    val uiStyle = SettingIcon({ MiuixIcons.Symbol.VerticalSplit.vector() }, { RoundedIcons.DisplaySettings }, IconHue.Indigo)
 
 
 
-    val material = SettingIcon({ MiuixIcons.Layers }, { RoundedIcons.BlurOn }, IconHue.Teal)
+    val monet = SettingIcon({ MiuixIcons.Symbol.Background.vector() }, { RoundedIcons.Wallpaper }, IconHue.Pink)
 
-    val predictiveBack = SettingIcon({ MiuixIcons.Back }, { RoundedIcons.Swipe }, IconHue.Blue)
+    val keyColor = SettingIcon({ MiuixIcons.Symbol.Theme.vector() }, { RoundedIcons.Colorize }, IconHue.Pink)
 
-    val navTabs = SettingIcon({ MiuixIcons.Sidebar }, { RoundedIcons.Tab }, IconHue.Indigo)
+    val paletteStyle = SettingIcon({ MiuixIcons.Symbol.Album1.vector() }, { RoundedIcons.Style }, IconHue.Purple)
 
-    val homeBackground = SettingIcon({ MiuixIcons.Image }, { RoundedIcons.Image }, IconHue.Pink)
+    val colorSpec = SettingIcon({ MiuixIcons.Symbol.Filter.vector() }, { RoundedIcons.Tune }, IconHue.Purple)
 
+    val resetAppearance = SettingIcon({ MiuixIcons.Symbol.Reset.vector() }, { RoundedIcons.RestartAlt }, IconHue.Orange)
 
-    val navLabels = SettingIcon({ MiuixIcons.Rename }, { RoundedIcons.DriveFileRenameOutline }, IconHue.Blue)
+    val pureBlack = SettingIcon({ MiuixIcons.Symbol.Show.vector() }, { RoundedIcons.DarkMode }, IconHue.Gray)
 
-    val uiScale = SettingIcon({ MiuixIcons.ZoomOut }, { RoundedIcons.DisplaySettings }, IconHue.Indigo)
+    val reduceMotion = SettingIcon({ MiuixIcons.Symbol.Pause.vector() }, { RoundedIcons.Animation }, IconHue.Teal)
 
-    val listDensity = SettingIcon({ MiuixIcons.ListView }, { RoundedIcons.FormatListBulleted }, IconHue.Gray)
-
-    val smoothCorners = SettingIcon({ MiuixIcons.Album }, { RoundedIcons.Widgets }, IconHue.Purple)
-
-    val pageTransition = SettingIcon({ MiuixIcons.Forward }, { RoundedIcons.Layers }, IconHue.Teal)
-
-    val haptics = SettingIcon({ MiuixIcons.VolumeUp }, { RoundedIcons.NotificationsActive }, IconHue.Orange)
-
-    val topBar = SettingIcon({ MiuixIcons.VerticalSplit }, { RoundedIcons.Layers }, IconHue.Indigo)
-
-    val elasticScroll = SettingIcon({ MiuixIcons.Sort }, { RoundedIcons.Swipe }, IconHue.Teal)
-
-    val homeTitle = SettingIcon({ MiuixIcons.Rename }, { RoundedIcons.DriveFileRenameOutline }, IconHue.Blue)
-
-    val wideNav = SettingIcon({ MiuixIcons.Sidebar }, { RoundedIcons.Tab }, IconHue.Indigo)
-
-    val dialogPosition = SettingIcon({ MiuixIcons.MoreCircle }, { RoundedIcons.Widgets }, IconHue.Purple)
-
-    val refreshRate = SettingIcon({ MiuixIcons.Stopwatch }, { RoundedIcons.Speed }, IconHue.Green)
-
-
-    val appLog = SettingIcon({ MiuixIcons.Notes }, { RoundedIcons.BugReport }, IconHue.Red)
+    val iconStyle = SettingIcon({ MiuixIcons.Symbol.Image.vector() }, { RoundedIcons.Interests }, IconHue.Purple)
 
 
 
+    val material = SettingIcon({ MiuixIcons.Symbol.Layers.vector() }, { RoundedIcons.BlurOn }, IconHue.Teal)
 
-    val autoUpdate = SettingIcon({ MiuixIcons.Update }, { RoundedIcons.SystemUpdate }, IconHue.Green)
+    val predictiveBack = SettingIcon({ MiuixIcons.Symbol.Back.vector() }, { RoundedIcons.Swipe }, IconHue.Blue)
 
-    val hideLauncher = SettingIcon({ MiuixIcons.Hide }, { RoundedIcons.VisibilityOff }, IconHue.Gray)
+    val navTabs = SettingIcon({ MiuixIcons.Symbol.Sidebar.vector() }, { RoundedIcons.Tab }, IconHue.Indigo)
+
+    val homeBackground = SettingIcon({ MiuixIcons.Symbol.Image.vector() }, { RoundedIcons.Image }, IconHue.Pink)
+
+
+    val navLabels = SettingIcon({ MiuixIcons.Symbol.Rename.vector() }, { RoundedIcons.DriveFileRenameOutline }, IconHue.Blue)
+
+    val uiScale = SettingIcon({ MiuixIcons.Symbol.ZoomOut.vector() }, { RoundedIcons.DisplaySettings }, IconHue.Indigo)
+
+    val listDensity = SettingIcon({ MiuixIcons.Symbol.ListView.vector() }, { RoundedIcons.FormatListBulleted }, IconHue.Gray)
+
+    val smoothCorners = SettingIcon({ MiuixIcons.Symbol.Album1.vector() }, { RoundedIcons.Widgets }, IconHue.Purple)
+
+    val pageTransition = SettingIcon({ MiuixIcons.Symbol.Forward.vector() }, { RoundedIcons.Layers }, IconHue.Teal)
+
+    val haptics = SettingIcon({ MiuixIcons.Symbol.VolumeUp.vector() }, { RoundedIcons.NotificationsActive }, IconHue.Orange)
+
+    val topBar = SettingIcon({ MiuixIcons.Symbol.VerticalSplit.vector() }, { RoundedIcons.Layers }, IconHue.Indigo)
+
+    val elasticScroll = SettingIcon({ MiuixIcons.Symbol.Sort1.vector() }, { RoundedIcons.Swipe }, IconHue.Teal)
+
+    val homeTitle = SettingIcon({ MiuixIcons.Symbol.Rename.vector() }, { RoundedIcons.DriveFileRenameOutline }, IconHue.Blue)
+
+    val wideNav = SettingIcon({ MiuixIcons.Symbol.Sidebar.vector() }, { RoundedIcons.Tab }, IconHue.Indigo)
+
+    val dialogPosition = SettingIcon({ MiuixIcons.Symbol.MoreCircle.vector() }, { RoundedIcons.Widgets }, IconHue.Purple)
+
+    val refreshRate = SettingIcon({ MiuixIcons.Symbol.Stopwatch.vector() }, { RoundedIcons.Speed }, IconHue.Green)
+
+
+    val appLog = SettingIcon({ MiuixIcons.Symbol.Notes.vector() }, { RoundedIcons.BugReport }, IconHue.Red)
 
 
 
-    val about = SettingIcon({ MiuixIcons.Info }, { RoundedIcons.Info }, IconHue.Blue)
 
-    val checkUpdate = SettingIcon({ MiuixIcons.Refresh }, { RoundedIcons.Update }, IconHue.Green)
+    val autoUpdate = SettingIcon({ MiuixIcons.Symbol.Update.vector() }, { RoundedIcons.SystemUpdate }, IconHue.Green)
 
-    val github = SettingIcon({ MiuixIcons.Link }, { RoundedIcons.Code }, IconHue.Gray)
+    val hideLauncher = SettingIcon({ MiuixIcons.Symbol.Hide.vector() }, { RoundedIcons.VisibilityOff }, IconHue.Gray)
 
-    val licenses = SettingIcon({ MiuixIcons.File }, { RoundedIcons.Gavel }, IconHue.Gray)
 
-    val contributors = SettingIcon({ MiuixIcons.Contacts }, { RoundedIcons.Group }, IconHue.Indigo)
+
+    val about = SettingIcon({ MiuixIcons.Symbol.Info.vector() }, { RoundedIcons.Info }, IconHue.Blue)
+
+    val checkUpdate = SettingIcon({ MiuixIcons.Symbol.Refresh.vector() }, { RoundedIcons.Update }, IconHue.Green)
+
+    val github = SettingIcon({ MiuixIcons.Symbol.Link.vector() }, { RoundedIcons.Code }, IconHue.Gray)
+
+    val licenses = SettingIcon({ MiuixIcons.Symbol.File.vector() }, { RoundedIcons.Gavel }, IconHue.Gray)
+
+    val contributors = SettingIcon({ MiuixIcons.Symbol.Contacts.vector() }, { RoundedIcons.Group }, IconHue.Indigo)
 
 
 

@@ -48,15 +48,20 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.zeroui.kit.glass.CardGlass
 import com.zeroui.kit.glass.LocalCardGlass
+import com.zeroui.kit.glass.LocalGlassWindow
 import com.zeroui.kit.glass.LocalLiquidIntensity
 import com.zeroui.kit.glass.frostedGlass
+import com.zeroui.kit.glass.hyperGlassShape
+import com.zeroui.kit.glass.hyperGlassSurface
 import com.zeroui.kit.glass.liquidGlassOver
 import com.zeroui.kit.glass.rememberSquircleShape
 import com.zeroui.kit.glass.shaderUsable
 import com.zeroui.kit.theme.ProvideContentColor
+import com.zeroui.kit.theme.ZeroTheme
 import com.zeroui.kit.theme.isMaterial
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.DividerDefaults
+import top.yukonga.miuix.kmp.glass.GlassCardDefaults
 import top.yukonga.miuix.kmp.squircle.addSquircleRect
 import top.yukonga.miuix.kmp.squircle.isSquircleEnabled
 import top.yukonga.miuix.kmp.squircle.squircleSurface
@@ -124,17 +129,23 @@ fun Card(
         MaterialCard(modifier, color, contentColor, cornerRadius, contentPadding, onClick, onLongPress, content)
         return
     }
-    val defaults = CardDefaults.defaultColors()
+    val glassWindow = LocalGlassWindow.current
+    val defaults = if (glassWindow) GlassCardDefaults.colors() else CardDefaults.defaultColors()
     val colors = CardDefaults.defaultColors(
         color = if (defaultColor) defaults.color else color,
         contentColor = if (contentColor == Color.Unspecified) defaults.contentColor else contentColor,
     )
+    val radius = if (glassWindow && cornerRadius == CardDefaults.CornerRadius) {
+        GlassCardDefaults.CornerRadius
+    } else {
+        cornerRadius
+    }
     val interactive = onClick != null || onLongPress != null || showIndication || holdDownState ||
         pressFeedbackType != PressFeedback.None
     if (interactive) {
         MiuixCard(
             modifier = modifier,
-            cornerRadius = cornerRadius,
+            cornerRadius = radius,
             insideMargin = contentPadding,
             colors = colors,
             pressFeedbackType = pressFeedbackType.toMiuix(),
@@ -147,7 +158,7 @@ fun Card(
     } else {
         MiuixCard(
             modifier = modifier,
-            cornerRadius = cornerRadius,
+            cornerRadius = radius,
             insideMargin = contentPadding,
             colors = colors,
             content = content,
@@ -212,6 +223,7 @@ private fun GlassCard(
     val squircle = rememberSquircleShape(cornerRadius)
     val intensity = LocalLiquidIntensity.current
     val glassModifier = when {
+        glass.hyper && blur != null -> modifier.hyperGlassSurface(blur, hyperGlassShape(cornerRadius), ZeroTheme.isDark)
         liquid != null -> modifier.liquidGlassOver(
             backdrop = liquid.layer,
             shape = { RoundedCornerShape(cornerRadius) },
@@ -475,6 +487,8 @@ fun CardSlice(
     val bottom = if (position.roundBottom) radius else 0.dp
     val base = MiuixTheme.colorScheme.surfaceContainer
     val surface = when {
+        glass?.hyper == true && glass.blur != null ->
+            Modifier.hyperGlassSurface(glass.blur, hyperGlassShape(top, bottom), ZeroTheme.isDark)
         glass?.blur != null -> {
             val shape = rememberSliceShape(position, radius)
             Modifier

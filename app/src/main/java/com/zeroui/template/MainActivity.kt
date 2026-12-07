@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zeroui.kit.components.HighRefreshRateEffect
 import com.zeroui.kit.components.LocalRefreshRatePreference
+import com.zeroui.kit.glass.OverlayHost
 import com.zeroui.kit.theme.ZeroTheme
 import com.zeroui.template.data.HomeBackground
 import com.zeroui.template.data.LocaleHelper
@@ -63,10 +64,12 @@ class MainActivity : ComponentActivity() {
                     LocalMonetEnabled provides settings.monet,
                     LocalRefreshRatePreference provides settings.extras.refreshRate,
                 ) {
-                    AppRoot(
-                        welcomeCompleted = settings.welcomeCompleted,
-                        pageTransition = settings.extras.pageTransition,
-                    )
+                    OverlayHost {
+                        AppRoot(
+                            welcomeCompleted = settings.welcomeCompleted,
+                            pageTransition = settings.extras.pageTransition,
+                        )
+                    }
                 }
             }
         }

@@ -21,20 +21,22 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.zeroui.kit.components.TopBarScroll
 import com.zeroui.kit.theme.LocalBlurEnabled
 import com.zeroui.kit.theme.LocalTopBarBlur
 import com.zeroui.kit.theme.isMaterial
-import com.zeroui.kit.components.TopBarScroll
 import top.yukonga.miuix.kmp.blur.BlendColorEntry
 import top.yukonga.miuix.kmp.blur.BlurColors
 import top.yukonga.miuix.kmp.blur.BlurDefaults
 import top.yukonga.miuix.kmp.blur.LayerBackdrop
 import top.yukonga.miuix.kmp.blur.ProgressiveBlur
-import top.yukonga.miuix.kmp.blur.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.progressiveTextureBlur
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import top.yukonga.miuix.kmp.blur.textureBlur
+import top.yukonga.miuix.kmp.material.EdgeStrokes
+import top.yukonga.miuix.kmp.material.edgeStroke
+import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.squircle.addSquircleRect
 import top.yukonga.miuix.kmp.squircle.isSquircleEnabled
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -46,10 +48,10 @@ private val TopBarBlurFadeDistance = 48.dp
 fun shaderUsable(): Boolean =
     isRuntimeShaderSupported() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 
-/** Sampling layer for floating bars; null when blur is off or not available. */
+/** Sampling layer for floating bars; null when blur and the HyperOS 4 glass are off or not available. */
 @Composable
 fun rememberBlurBackdrop(): BlurBackdrop? {
-    if (!LocalBlurEnabled.current || !shaderUsable() || isMaterial()) return null
+    if (!(LocalBlurEnabled.current || isHyperGlass()) || !shaderUsable() || isMaterial()) return null
     val base = MiuixTheme.colorScheme.surface
     val layer = rememberLayerBackdrop {
         // Content does not paint every pixel. Without a solid base the blur would
@@ -60,10 +62,10 @@ fun rememberBlurBackdrop(): BlurBackdrop? {
     return remember(layer) { BlurBackdrop(layer) }
 }
 
-/** Sampling layer for the top bar blur; null when it is off or not available. */
+/** Sampling layer for the top bar blur and the HyperOS 4 glass; null when both are off or not available. */
 @Composable
 fun rememberTopBarBackdrop(): BlurBackdrop? {
-    if (!LocalTopBarBlur.current || !shaderUsable() || isMaterial()) return null
+    if (!(LocalTopBarBlur.current || isHyperGlass()) || !shaderUsable() || isMaterial()) return null
     val base = MiuixTheme.colorScheme.surface
     val page = LocalPageBackground.current
     val layer = rememberLayerBackdrop {
@@ -95,7 +97,7 @@ fun BlurredTopBar(
     scrollBehavior: TopBarScroll?,
     content: @Composable () -> Unit,
 ) {
-    if (backdrop == null) {
+    if (backdrop == null || isHyperGlass()) {
         content()
         return
     }
@@ -155,6 +157,10 @@ fun Modifier.frostedGlass(
         colors = BlurColors(blendColors = listOf(BlendColorEntry(color = tint))),
     )
 }
+
+/** Thin light edge around a frosted surface; returns the receiver when [backdrop] is null. */
+fun Modifier.frostedEdge(backdrop: BlurBackdrop?, shape: Shape, dark: Boolean): Modifier =
+    if (backdrop == null) this else edgeStroke(shape, if (dark) EdgeStrokes.MiddleDark else EdgeStrokes.MiddleLight)
 
 /** Continuous-curvature corner shape. */
 @Composable

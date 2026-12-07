@@ -8,7 +8,11 @@ plugins {
 
 android {
     namespace = "com.zeroui.template"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "com.zeroui.template"
@@ -55,6 +59,7 @@ dependencies {
     implementation(libs.kyant.backdrop)
     implementation(libs.kyant.shapes)
     implementation(libs.miuix.blur)
+    implementation(libs.miuix.glass)
     implementation(libs.materialkolor.utilities)
     implementation(libs.aboutlibraries.core)
     implementation(libs.androidx.profileinstaller)

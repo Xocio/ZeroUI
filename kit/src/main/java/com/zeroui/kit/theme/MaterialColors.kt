@@ -10,7 +10,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.hct.Hct
-import com.materialkolor.scheme.DynamicScheme
+import com.materialkolor.dynamiccolor.DynamicScheme
+import com.materialkolor.scheme.SchemeCmf
 import com.materialkolor.scheme.SchemeContent
 import com.materialkolor.scheme.SchemeExpressive
 import com.materialkolor.scheme.SchemeFidelity
@@ -34,29 +35,32 @@ internal fun rememberMaterialColorScheme(
     dynamicColor: Boolean,
     seedColor: Int,
     palette: PaletteStyle,
+    colorSpec: ColorSpecMode,
 ): ColorScheme {
     val context = LocalContext.current
-    return remember(dark, dynamicColor, seedColor, palette) {
+    return remember(dark, dynamicColor, seedColor, palette, colorSpec) {
         when {
             // Wallpaper colors exist from Android 12; older systems fall through to
             // the baseline palette.
             dynamicColor && seedColor == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
                 if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            dynamicColor && seedColor != 0 -> colorSchemeFromSeed(seedColor, palette, dark)
-            else -> colorSchemeFromSeed(MaterialBaselineSeed, PaletteStyle.TonalSpot, dark)
+            dynamicColor && seedColor != 0 -> colorSchemeFromSeed(seedColor, palette, dark, colorSpec)
+            else -> colorSchemeFromSeed(MaterialBaselineSeed, PaletteStyle.TonalSpot, dark, colorSpec)
         }
     }
 }
 
 /** Generates a Material color scheme from [seed]. */
-internal fun colorSchemeFromSeed(seed: Int, style: PaletteStyle, dark: Boolean): ColorScheme {
-    // The 2025 spec only defines these four variants.
-    val spec2025Supported =style == PaletteStyle.TonalSpot || style == PaletteStyle.Neutral ||
-        style == PaletteStyle.Vibrant || style == PaletteStyle.Expressive
-    val spec = if (UseColorSpec2025 && spec2025Supported) {
-        ColorSpec.SpecVersion.SPEC_2025
-    } else {
-        ColorSpec.SpecVersion.SPEC_2021
+internal fun colorSchemeFromSeed(
+    seed: Int,
+    style: PaletteStyle,
+    dark: Boolean,
+    colorSpec: ColorSpecMode = ColorSpecMode.Auto,
+): ColorScheme {
+    val spec = when (colorSpec.resolve(style)) {
+        2026 -> ColorSpec.SpecVersion.SPEC_2026
+        2025 -> ColorSpec.SpecVersion.SPEC_2025
+        else -> ColorSpec.SpecVersion.SPEC_2021
     }
     val hct = Hct.fromInt(seed)
     val platform = DynamicScheme.Platform.PHONE
@@ -70,6 +74,7 @@ internal fun colorSchemeFromSeed(seed: Int, style: PaletteStyle, dark: Boolean):
         PaletteStyle.Monochrome -> SchemeMonochrome(hct, dark, 0.0, spec, platform)
         PaletteStyle.Fidelity -> SchemeFidelity(hct, dark, 0.0, spec, platform)
         PaletteStyle.Content -> SchemeContent(hct, dark, 0.0, spec, platform)
+        PaletteStyle.Cmf -> SchemeCmf(hct, dark, 0.0, spec, platform)
     }
     return ColorScheme(
         primary = Color(s.primary),

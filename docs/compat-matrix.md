@@ -21,7 +21,8 @@ English | [简体中文](compat-matrix.zh-CN.md)
 | Image decoding (`ImageDecoder`) | 28 | `BitmapFactory` with a sample size |
 | Reading the display mode (`Context.display`) | 30 | `defaultDisplay` |
 | Frame rate power savings balance (`setFrameRatePowerSavingsBalanced`) | 35 | Not called. The refresh rate still follows the display mode preference |
-| Color spec 2025 | 36 | The 2021 spec |
+| Color spec 2025 when the color specification follows the system | 36 | The 2021 spec. Picking 2025 in theme settings applies it on any version |
+| HyperOS 4 glass (bars, top bar, windows, menus, cards) | 33, and the device supports runtime shaders | The glass components keep their shapes and motion with opaque fills, and the screen is not recorded |
 
 The Liquid Glass bottom bar on API 33 and above:
 

@@ -18,8 +18,11 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalContext
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.currentCompositionLocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,12 +34,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.zeroui.kit.R
+import com.zeroui.kit.glass.LocalCardGlass
+import com.zeroui.kit.glass.LocalGlassHeader
+import com.zeroui.kit.glass.LocalGlassWindow
+import com.zeroui.kit.glass.LocalOverlayBackdrop
+import com.zeroui.kit.glass.LocalOverlayHost
+import com.zeroui.kit.glass.isHyperGlass
 import com.zeroui.kit.theme.DialogPosition
 import com.zeroui.kit.theme.LocalDialogPosition
 import com.zeroui.kit.theme.ProvideContentColor
 import com.zeroui.kit.theme.isMaterial
 import kotlinx.coroutines.CompletableDeferred
+import top.yukonga.miuix.kmp.glass.GlassBottomSheet
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.layout.DialogMotion
+import top.yukonga.miuix.kmp.layout.SheetMotion
 import androidx.compose.material3.Text as MaterialText
+import top.yukonga.miuix.kmp.theme.LocalContentColor as MiuixLocalContentColor
 import top.yukonga.miuix.kmp.window.WindowBottomSheet as MiuixWindowBottomSheet
 import top.yukonga.miuix.kmp.window.WindowDialog as MiuixWindowDialog
 
@@ -53,6 +67,27 @@ fun WindowDialog(
     content: @Composable () -> Unit,
 ) {
     if (!isMaterial()) {
+        val largeScreen = if (LocalDialogPosition.current == DialogPosition.Center) true else null
+        val hyper = isHyperGlass()
+        if (hyper && LocalOverlayHost.current) {
+            val locals = currentCompositionLocalContext
+            GlassDialog(
+                onDismissRequest = onDismissRequest ?: {},
+                show = show,
+                backdrop = LocalOverlayBackdrop.current?.layer,
+                modifier = modifier,
+                largeScreen = largeScreen,
+                title = title,
+                summary = summary,
+                onDismissFinished = onDismissFinished,
+            ) {
+                GlassWindowContent(locals) {
+                    HighRefreshRateEffect()
+                    content()
+                }
+            }
+            return
+        }
         MiuixWindowDialog(
             show = show,
             modifier = modifier,
@@ -60,7 +95,8 @@ fun WindowDialog(
             summary = summary,
             onDismissRequest = onDismissRequest,
             onDismissFinished = onDismissFinished,
-            largeScreen = if (LocalDialogPosition.current == DialogPosition.Center) true else null,
+            largeScreen = largeScreen,
+            motion = if (hyper) DialogMotion.Glass else DialogMotion.Default,
             content = {
                 HighRefreshRateEffect()
                 content()
@@ -128,6 +164,27 @@ fun WindowBottomSheet(
     content: @Composable () -> Unit,
 ) {
     if (!isMaterial()) {
+        val hyper = isHyperGlass()
+        if (hyper && LocalOverlayHost.current) {
+            val locals = currentCompositionLocalContext
+            GlassBottomSheet(
+                onDismissRequest = onDismissRequest ?: {},
+                show = show,
+                backdrop = LocalOverlayBackdrop.current?.layer,
+                modifier = modifier,
+                allowDismiss = allowDismiss,
+                title = title,
+                startAction = startAction?.let { action -> { GlassWindowContent(locals, header = true, content = action) } },
+                endAction = endAction?.let { action -> { GlassWindowContent(locals, header = true, content = action) } },
+                onDismissFinished = onDismissFinished,
+            ) {
+                GlassWindowContent(locals) {
+                    HighRefreshRateEffect()
+                    content()
+                }
+            }
+            return
+        }
         MiuixWindowBottomSheet(
             show = show,
             modifier = modifier,
@@ -137,6 +194,7 @@ fun WindowBottomSheet(
             onDismissRequest = onDismissRequest,
             onDismissFinished = onDismissFinished,
             allowDismiss = allowDismiss,
+            motion = if (hyper) SheetMotion.Glass else SheetMotion.Default,
         ) {
             HighRefreshRateEffect()
             content()
@@ -193,6 +251,25 @@ fun WindowBottomSheet(
                 content()
             }
         }
+    }
+}
+
+/** Content of a HyperOS 4 glass window with the locals of its call site and the window's content color. */
+@Composable
+private fun GlassWindowContent(
+    locals: CompositionLocalContext,
+    header: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val contentColor = MiuixLocalContentColor.current
+    CompositionLocalProvider(locals) {
+        CompositionLocalProvider(
+            MiuixLocalContentColor provides contentColor,
+            LocalGlassWindow provides true,
+            LocalGlassHeader provides header,
+            LocalCardGlass provides null,
+            content = content,
+        )
     }
 }
 

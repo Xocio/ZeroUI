@@ -3,6 +3,7 @@ package com.zeroui.template.data
 import androidx.compose.runtime.Immutable
 import com.zeroui.kit.components.SettingIconStyle
 import com.zeroui.kit.navigation.PredictiveBackMode
+import com.zeroui.kit.theme.ColorSpecMode
 import com.zeroui.kit.theme.DarkMode
 import com.zeroui.kit.theme.GlassMode
 import com.zeroui.kit.theme.MotionMode
@@ -24,6 +25,7 @@ data class AppSettings(
     val monet: Boolean = false,
     val monetKeyColor: Int = 0,
     val monetPaletteStyle: PaletteStyle = PaletteStyle.TonalSpot,
+    val colorSpec: ColorSpecMode = ColorSpecMode.Auto,
     val pureBlack: Boolean = false,
     val reduceMotion: MotionMode = MotionMode.System,
     val glassMode: GlassMode = GlassMode.Off,
@@ -52,6 +54,7 @@ fun AppSettings.withDefaultAppearance(): AppSettings {
         monet = defaults.monet,
         monetKeyColor = defaults.monetKeyColor,
         monetPaletteStyle = defaults.monetPaletteStyle,
+        colorSpec = defaults.colorSpec,
         pureBlack = defaults.pureBlack,
         reduceMotion = defaults.reduceMotion,
         glassMode = defaults.glassMode,
@@ -75,6 +78,7 @@ fun AppSettings.toThemeSettings(backgroundSeed: Int): ThemeSettings = ThemeSetti
     dynamicColor = monet,
     seedColor = if (monetKeyColor == KeyColorFromBackground) backgroundSeed else monetKeyColor,
     palette = monetPaletteStyle,
+    colorSpec = colorSpec,
     pureBlack = pureBlack,
     motion = reduceMotion,
     uiScale = extras.uiScale,

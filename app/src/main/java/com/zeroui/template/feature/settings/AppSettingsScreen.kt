@@ -76,12 +76,13 @@ import com.zeroui.template.data.UpdateResult
 import com.zeroui.template.feature.update.UpdateDialog
 import com.zeroui.template.feature.update.UpdateMessageDialog
 import com.zeroui.template.feature.update.openDownload
+import com.zeroui.template.core.vector
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Search
-import top.yukonga.miuix.kmp.icon.extended.Sort
+import top.yukonga.miuix.kmp.icon.symbol.Search
+import top.yukonga.miuix.kmp.icon.symbol.Sort1
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import com.zeroui.kit.components.PressFeedback
 import kotlin.math.roundToInt
@@ -260,7 +261,7 @@ fun GlassIntensityPage(pad: PaddingValues) {
                         .size(44.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(imageVector = MiuixIcons.Sort, contentDescription = null, tint = Color.White)
+                    Icon(imageVector = MiuixIcons.Symbol.Sort1.vector(), contentDescription = null, tint = Color.White)
                 }
                 Row(
                     modifier = Modifier
@@ -272,7 +273,7 @@ fun GlassIntensityPage(pad: PaddingValues) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = MiuixIcons.Search,
+                        imageVector = MiuixIcons.Symbol.Search.vector(),
                         contentDescription = null,
                         tint = Color.White.copy(alpha = 0.85f),
                     )

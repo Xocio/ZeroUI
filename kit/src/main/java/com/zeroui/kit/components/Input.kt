@@ -4,6 +4,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.SwitchDefaults
@@ -20,10 +25,14 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
+import com.zeroui.kit.glass.LocalGlassWindow
+import com.zeroui.kit.theme.ZeroTheme
 import com.zeroui.kit.theme.isMaterial
+import top.yukonga.miuix.kmp.basic.TextFieldColors
 import top.yukonga.miuix.kmp.basic.TextFieldDefaults
+import top.yukonga.miuix.kmp.glass.GlassTextFieldDefaults
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Ok
+import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.material3.Icon as MaterialIcon
 import androidx.compose.material3.Slider as MaterialSlider
@@ -50,7 +59,7 @@ internal fun MaterialToggle(
         thumbContent = if (checked) {
             {
                 MaterialIcon(
-                    imageVector = MiuixIcons.Ok,
+                    imageVector = MiuixIcons.Symbol.Ok.vector(),
                     contentDescription = null,
                     modifier = Modifier.size(SwitchDefaults.IconSize),
                 )
@@ -97,7 +106,76 @@ private fun labelSlot(label: String, asPlaceholder: Boolean): (@Composable () ->
 private fun placeholderSlot(label: String, asPlaceholder: Boolean): (@Composable () -> Unit)? =
     if (label.isEmpty() || !asPlaceholder) null else ({ MaterialText(label) })
 
+/** Text field colors; translucent inside HyperOS 4 glass windows. */
+@Composable
+private fun textFieldColors(): TextFieldColors =
+    if (LocalGlassWindow.current) GlassTextFieldDefaults.textFieldColors() else TextFieldDefaults.textFieldColors()
+
+/** Text input backed by [state]. */
+@Composable
+fun TextField(
+    state: TextFieldState,
+    modifier: Modifier = Modifier,
+    insideMargin: DpSize = TextFieldDefaults.InsideMargin,
+    cornerRadius: Dp = TextFieldDefaults.CornerRadius,
+    label: String = "",
+    useLabelAsPlaceholder: Boolean = false,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    inputTransformation: InputTransformation? = null,
+    textStyle: TextStyle = ZeroTheme.typography.body,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
+    lineLimits: TextFieldLineLimits = TextFieldLineLimits.Default,
+    leadingIcon: @Composable (() -> Unit)? = null,
+    trailingIcon: @Composable (() -> Unit)? = null,
+    outputTransformation: OutputTransformation? = null,
+    interactionSource: MutableInteractionSource? = null,
+) {
+    if (!isMaterial()) {
+        MiuixTextField(
+            state = state,
+            modifier = modifier,
+            insideMargin = insideMargin,
+            colors = textFieldColors(),
+            cornerRadius = cornerRadius,
+            label = label,
+            useLabelAsPlaceholder = useLabelAsPlaceholder,
+            enabled = enabled,
+            readOnly = readOnly,
+            inputTransformation = inputTransformation,
+            textStyle = textStyle,
+            keyboardOptions = keyboardOptions,
+            onKeyboardAction = onKeyboardAction,
+            lineLimits = lineLimits,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            interactionSource = interactionSource,
+            outputTransformation = outputTransformation,
+        )
+        return
+    }
+    OutlinedTextField(
+        state = state,
+        modifier = modifier,
+        enabled = enabled,
+        readOnly = readOnly,
+        label = if (label.isEmpty() || useLabelAsPlaceholder) null else ({ MaterialText(label) }),
+        placeholder = placeholderSlot(label, useLabelAsPlaceholder),
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+        inputTransformation = inputTransformation,
+        outputTransformation = outputTransformation,
+        keyboardOptions = keyboardOptions,
+        onKeyboardAction = onKeyboardAction,
+        lineLimits = lineLimits,
+        interactionSource = interactionSource,
+    )
+}
+
 /** Text input with a string value. */
+@Deprecated("Use the TextField overload backed by TextFieldState.")
+@Suppress("DEPRECATION")
 @Composable
 fun TextField(
     value: String,
@@ -128,7 +206,7 @@ fun TextField(
             onValueChange = onValueChange,
             modifier = modifier,
             insideMargin = insideMargin,
-            colors = TextFieldDefaults.textFieldColors(),
+            colors = textFieldColors(),
             cornerRadius = cornerRadius,
             label = label,
             useLabelAsPlaceholder = useLabelAsPlaceholder,
@@ -170,6 +248,8 @@ fun TextField(
 }
 
 /** Text input with a selection-aware value. */
+@Deprecated("Use the TextField overload backed by TextFieldState.")
+@Suppress("DEPRECATION")
 @Composable
 fun TextField(
     value: TextFieldValue,
@@ -200,7 +280,7 @@ fun TextField(
             onValueChange = onValueChange,
             modifier = modifier,
             insideMargin = insideMargin,
-            colors = TextFieldDefaults.textFieldColors(),
+            colors = textFieldColors(),
             cornerRadius = cornerRadius,
             label = label,
             useLabelAsPlaceholder = useLabelAsPlaceholder,

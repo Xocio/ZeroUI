@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="back">Back</string>
+    <string name="color_spec_2021">2021 spec</string>
+    <string name="color_spec_2025">2025 spec</string>
+    <string name="glass_hyper">HyperOS 4</string>
     <string name="move_down">Move down</string>
     <string name="move_up">Move up</string>
     <string name="cancel">Cancel</string>

@@ -24,16 +24,16 @@ ZeroUI is a Jetpack Compose app template. Pages are written once and can switch 
 
 ## What is inside
 
-- `:kit`: the reusable design system. Theme, components, navigation, motion and Liquid Glass.
+- `:kit`: the reusable design system. Theme, components, navigation, motion, Liquid Glass and the HyperOS 4 glass.
 - `:app`: the template app. Welcome flow, home, component gallery, feature settings, app settings, theme settings and an about page.
 - `:baselineprofile`: generates the Baseline Profile and measures cold start and frame timing.
 
 ## Features
 
 - Home: status card, drag-to-reorder cards, pull to refresh, app settings from the top right.
-- Theme: light and dark, dynamic color, custom seed color, pure black.
+- Theme: light and dark, dynamic color, custom seed color, palette styles including CMF, color specification, pure black.
 - Interface: icon style, UI scale, list density, smooth corners, top bar style, dialog position, page background image.
-- Navigation: docked, floating or Liquid Glass bottom bar, side rail on wide screens, tab order and visibility.
+- Navigation: docked, floating, Liquid Glass or HyperOS 4 glass bottom bar, side rail on wide screens, tab order and visibility.
 - Motion and gestures: reduced motion, page transitions, predictive back, haptics, refresh rate.
 - Appearance sharing: export a share code, apply one, reset to defaults.
 - Other: languages, crash logs, update check against GitHub Releases, hiding the launcher icon, open source license list.
@@ -55,7 +55,7 @@ Shipping both styles makes the release APK about 0.2 MB larger than the same pag
 ## Requirements
 
 - JDK 21
-- Android SDK 37
+- Android SDK 37 (platform 37.2)
 - Android 7.0 (API 24) and above. Some visual effects need Android 13.
 
 ## Common commands

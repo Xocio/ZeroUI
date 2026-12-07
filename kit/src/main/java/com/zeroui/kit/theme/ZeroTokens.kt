@@ -3,6 +3,7 @@ package com.zeroui.kit.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -106,3 +107,9 @@ internal fun resolveTypography(style: UiStyle): ZeroTypography {
         caption = type.footnote1,
     )
 }
+
+/** Text style of Miuix button labels. */
+internal val MiuixButtonTextStyle: TextStyle
+    @Composable
+    @ReadOnlyComposable
+    get() = MiuixTheme.textStyles.button

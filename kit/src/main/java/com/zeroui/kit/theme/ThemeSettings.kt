@@ -15,9 +15,31 @@ enum class UiStyle(@StringRes val labelRes: Int) {
 }
 
 /** Palette generation style for custom theme colors. */
-enum class PaletteStyle { TonalSpot, Neutral, Vibrant, Expressive, Rainbow, FruitSalad, Monochrome, Fidelity, Content }
+enum class PaletteStyle {
+    TonalSpot, Neutral, Vibrant, Expressive, Rainbow, FruitSalad, Monochrome, Fidelity, Content, Cmf;
+
+    /** True when the style has a 2025 color specification variant. */
+    val supportsSpec2025: Boolean
+        get() = this == TonalSpot || this == Neutral || this == Vibrant || this == Expressive
+}
 
 internal fun PaletteStyle.toMiuix(): ThemePaletteStyle = ThemePaletteStyle.valueOf(name)
+
+/** Color specification selection for generated palettes. */
+enum class ColorSpecMode(@StringRes val labelRes: Int) {
+    Auto(R.string.follow_system),
+    Spec2021(R.string.color_spec_2021),
+    Spec2025(R.string.color_spec_2025),
+}
+
+/** Color specification year applied to [style]: 2021, 2025 or 2026. */
+fun ColorSpecMode.resolve(style: PaletteStyle): Int = when {
+    style == PaletteStyle.Cmf -> 2026
+    !style.supportsSpec2025 -> 2021
+    this == ColorSpecMode.Spec2025 -> 2025
+    this == ColorSpecMode.Auto && UseColorSpec2025 -> 2025
+    else -> 2021
+}
 
 /** Light or dark selection. */
 enum class DarkMode { System, Light, Dark }
@@ -29,11 +51,12 @@ enum class MotionMode(@StringRes val labelRes: Int) {
     Full(R.string.reduce_motion_off),
 }
 
-/** Material of floating bars. */
+/** Material of floating bars; [Hyper] also applies the HyperOS 4 glass to bars, windows and menus. */
 enum class GlassMode(@StringRes val labelRes: Int) {
     Off(R.string.glass_off),
     Frosted(R.string.glass_frosted),
     Liquid(R.string.glass_liquid),
+    Hyper(R.string.glass_hyper),
 }
 
 /** Material of cards shown on a page background. */
@@ -41,6 +64,7 @@ enum class CardMaterial(@StringRes val labelRes: Int) {
     Solid(R.string.home_bg_cards_solid),
     Blur(R.string.glass_frosted),
     Liquid(R.string.glass_liquid),
+    Hyper(R.string.glass_hyper),
 }
 
 /** Vertical padding of list rows. */
@@ -93,6 +117,7 @@ data class ThemeSettings(
     val dynamicColor: Boolean = false,
     val seedColor: Int = 0,
     val palette: PaletteStyle = PaletteStyle.TonalSpot,
+    val colorSpec: ColorSpecMode = ColorSpecMode.Auto,
     val pureBlack: Boolean = false,
     val motion: MotionMode = MotionMode.System,
     val uiScale: Int = 100,
